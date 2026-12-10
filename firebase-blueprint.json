@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Configuração central editável da corretora e identidade visual da plataforma D.BLANK IMÓVEIS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brokerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 160 },
+        "cityRegion": { "type": "string", "maxLength": 160 },
+        "creci": { "type": "string", "maxLength": 60 },
+        "phrase1": { "type": "string", "maxLength": 180 },
+        "phrase2": { "type": "string", "maxLength": 180 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 3000 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "whatsappUrl": { "type": "string", "maxLength": 400 },
+        "whatsappConfirmed": { "type": "boolean" },
+        "publicPhone": { "type": "string", "maxLength": 40 },
+        "publicEmail": { "type": "string", "maxLength": 160 },
+        "officeAddress": { "type": "string", "maxLength": 300 },
+        "showOfficeMap": { "type": "boolean" },
+        "brokerPhotoUrl": { "type": "string", "maxLength": 600 },
+        "signatureUrl": { "type": "string", "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "logoHasTransparency": { "type": "boolean" },
+        "faviconUrl": { "type": "string", "maxLength": 600 },
+        "heroVideoDesktopUrl": { "type": "string", "maxLength": 600 },
+        "heroVideoMobileUrl": { "type": "string", "maxLength": 600 },
+        "heroPosterUrl": { "type": "string", "maxLength": 600 },
+        "heroGalleryUrls": { "type": "array" },
+        "theme": { "type": "object" },
+        "watermark": { "type": "object" },
+        "integrations": { "type": "object" },
+        "seo": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "brokerName",
+        "brandName",
+        "creci",
+        "whatsappConfirmed",
+        "theme",
+        "watermark",
+        "updatedAt"
+      ]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Imóvel urbano de alto padrão ou propriedade rural (fazenda, sítio, chácara).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "purpose": { "type": "string", "enum": ["venda", "locacao", "lancamento", "permuta"] },
+        "category": { "type": "string", "enum": ["casa", "apartamento", "cobertura", "terreno", "comercial", "fazenda", "sitio", "chacara"] },
+        "price": { "type": "number" },
+        "priceOnRequest": { "type": "boolean" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "region": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "showAddressPublic": { "type": "boolean" },
+        "builtArea": { "type": "number" },
+        "totalArea": { "type": "number" },
+        "hectares": { "type": "number" },
+        "alqueires": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "suites": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "parkingSpaces": { "type": "number" },
+        "condoFee": { "type": "number" },
+        "iptu": { "type": "number" },
+        "ruralDetails": { "type": "object" },
+        "description": { "type": "string", "maxLength": 12000 },
+        "features": { "type": "array" },
+        "photos": { "type": "array" },
+        "video": { "type": "object" },
+        "tour360Url": { "type": "string", "maxLength": 600 },
+        "model3dUrl": { "type": "string", "maxLength": 600 },
+        "floorplans": { "type": "array" },
+        "applyWatermark": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["rascunho", "publicado", "oculto"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "code",
+        "title",
+        "purpose",
+        "category",
+        "city",
+        "status",
+        "featured",
+        "order",
+        "applyWatermark",
+        "photos",
+        "features",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Development": {
+      "title": "Development",
+      "description": "Empreendimento ou lançamento imobiliário com tipologias e plantas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "developer": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "workStatus": { "type": "string", "enum": ["lancamento", "em_obras", "pronto"] },
+        "expectedDelivery": { "type": "string", "maxLength": 80 },
+        "startingPrice": { "type": "number" },
+        "description": { "type": "string", "maxLength": 12000 },
+        "features": { "type": "array" },
+        "typologies": { "type": "array" },
+        "photos": { "type": "array" },
+        "video": { "type": "object" },
+        "floorplans": { "type": "array" },
+        "applyWatermark": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["rascunho", "publicado", "oculto"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "city",
+        "workStatus",
+        "status",
+        "featured",
+        "order",
+        "applyWatermark",
+        "photos",
+        "typologies",
+        "features",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "Página comercial dedicada (/oferta/[slug]) vinculada a imóvel ou empreendimento publicado.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "targetType": { "type": "string", "enum": ["imovel", "empreendimento"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "headline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "subheadline": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 6000 },
+        "bannerUrl": { "type": "string", "maxLength": 600 },
+        "ctaText": { "type": "string", "maxLength": 80 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "status": { "type": "string", "enum": ["rascunho", "publicado", "oculto"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "targetType",
+        "targetId",
+        "headline",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Solicitação de contato ou visita privada (PII isolada para acesso exclusivo de administradores).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "goal": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 220 },
+        "propertyCode": { "type": "string", "maxLength": 40 },
+        "originPage": { "type": "string", "maxLength": 300 },
+        "utmSource": { "type": "string", "maxLength": 120 },
+        "utmMedium": { "type": "string", "maxLength": 120 },
+        "utmCampaign": { "type": "string", "maxLength": 120 },
+        "consentLgpd": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["novo", "em_atendimento", "agendado", "convertido", "perdido"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "phone",
+        "goal",
+        "originPage",
+        "consentLgpd",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Evento real anônimo de visualização, clique de WhatsApp, compartilhamento ou envio.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["page_view", "whatsapp_click", "share_click", "lead_submit"] },
+        "path": { "type": "string", "maxLength": 300 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "maxLength": 40 },
+        "utmSource": { "type": "string", "maxLength": 120 },
+        "utmMedium": { "type": "string", "maxLength": 120 },
+        "utmCampaign": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "path", "createdAt"]
+    },
+    "AdminAccess": {
+      "title": "AdminAccess",
+      "description": "Lista de e-mails autorizados no painel administrativo.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Cópia de segurança de snapshot anterior de configuração ou catálogo.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scope": { "type": "string", "enum": ["siteConfig", "properties", "developments", "landingPages"] },
+        "payload": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "scope", "payload", "createdBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro de atividades administrativas sem expor segredos.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "entityType", "actorEmail", "createdAt"]
+    },
+    "AiJob": {
+      "title": "AiJob",
+      "description": "Histórico e fila de tarefas de IA (análise ou vídeo cinemático).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["photo_analysis", "cinematic_video"] },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["aguardando", "processando", "concluida", "falhou", "cancelada"] },
+        "provider": { "type": "string", "maxLength": 60 },
+        "resultSummary": { "type": "string", "maxLength": 1000 },
+        "outputUrl": { "type": "string", "maxLength": 600 },
+        "isIllustrative": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Configuração pública da corretora e identidade do site."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Catálogo de imóveis de alto padrão e fazendas."
+    },
+    "/developments/{developmentId}": {
+      "schema": { "$ref": "#/entities/Development" },
+      "description": "Empreendimentos e lançamentos."
+    },
+    "/landingPages/{landingId}": {
+      "schema": { "$ref": "#/entities/LandingPage" },
+      "description": "Landing pages de oferta dedicadas."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Leads privados enviados pelos formulários do site."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Eventos anônimos de métricas reais."
+    },
+    "/adminAccess/{email}": {
+      "schema": { "$ref": "#/entities/AdminAccess" },
+      "description": "E-mails delegados autorizados a acessar o painel administrativo."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Backups de estado anterior antes de edições."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Logs de auditoria administrativa."
+    },
+    "/aiJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/AiJob" },
+      "description": "Fila e histórico de tarefas de IA."
+    }
+  }
+}

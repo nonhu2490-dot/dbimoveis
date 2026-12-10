@@ -1,0 +1,456 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailKey(email) {
+      return email is string && email.size() >= 5 && email.size() <= 160 && email.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryAdmin() {
+      return isVerified() && request.auth.token.email == 'nonhu2490@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryAdmin() || (
+        isVerified() &&
+        request.auth.token.email is string &&
+        exists(/databases/$(database)/documents/adminAccess/$(request.auth.token.email))
+      );
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidOptionalNumber(data, key) {
+      return !(key in data) || data[key] == null || data[key] is number;
+    }
+
+    function isValidOptionalBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+
+    function isValidOptionalMap(data, key) {
+      return !(key in data) || data[key] == null || data[key] is map;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'id', 'brokerName', 'brandName', 'creci',
+          'whatsappConfirmed', 'theme', 'watermark', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'brokerName', 'displayName', 'brandName', 'specialty',
+          'cityRegion', 'creci', 'phrase1', 'phrase2', 'ctaLabel', 'bio',
+          'instagramHandle', 'instagramUrl', 'whatsappUrl', 'whatsappConfirmed',
+          'publicPhone', 'publicEmail', 'officeAddress', 'showOfficeMap',
+          'brokerPhotoUrl', 'signatureUrl', 'logoUrl', 'logoHasTransparency',
+          'faviconUrl', 'heroVideoDesktopUrl', 'heroVideoMobileUrl',
+          'heroPosterUrl', 'heroGalleryUrls', 'theme', 'watermark',
+          'integrations', 'seo', 'updatedAt'
+        ]) &&
+        data.id == 'main' &&
+        data.brokerName is string && data.brokerName.size() >= 2 && data.brokerName.size() <= 120 &&
+        data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 120 &&
+        data.creci is string && data.creci.size() <= 60 &&
+        data.whatsappConfirmed is bool &&
+        data.theme is map &&
+        data.watermark is map &&
+        data.updatedAt is timestamp &&
+        isValidOptionalBool(data, 'showOfficeMap') &&
+        isValidOptionalBool(data, 'logoHasTransparency') &&
+        isValidOptionalMap(data, 'integrations') &&
+        isValidOptionalMap(data, 'seo') &&
+        isValidOptionalString(data, 'displayName', 120) &&
+        isValidOptionalString(data, 'specialty', 160) &&
+        isValidOptionalString(data, 'cityRegion', 160) &&
+        isValidOptionalString(data, 'phrase1', 180) &&
+        isValidOptionalString(data, 'phrase2', 180) &&
+        isValidOptionalString(data, 'ctaLabel', 80) &&
+        isValidOptionalString(data, 'bio', 3000) &&
+        isValidOptionalString(data, 'instagramHandle', 80) &&
+        isValidOptionalString(data, 'instagramUrl', 300) &&
+        isValidOptionalString(data, 'whatsappUrl', 400) &&
+        isValidOptionalString(data, 'publicPhone', 40) &&
+        isValidOptionalString(data, 'publicEmail', 160) &&
+        isValidOptionalString(data, 'officeAddress', 300) &&
+        isValidOptionalString(data, 'brokerPhotoUrl', 600) &&
+        isValidOptionalString(data, 'signatureUrl', 600) &&
+        isValidOptionalString(data, 'logoUrl', 600) &&
+        isValidOptionalString(data, 'faviconUrl', 600) &&
+        isValidOptionalString(data, 'heroVideoDesktopUrl', 600) &&
+        isValidOptionalString(data, 'heroVideoMobileUrl', 600) &&
+        isValidOptionalString(data, 'heroPosterUrl', 600) &&
+        (!('heroGalleryUrls' in data) || (data.heroGalleryUrls is list && data.heroGalleryUrls.size() <= 12));
+    }
+
+    function isValidProperty(data) {
+      return data.keys().hasAll([
+          'id', 'slug', 'code', 'title', 'purpose', 'category', 'city',
+          'status', 'featured', 'order', 'applyWatermark', 'photos',
+          'features', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'code', 'title', 'purpose', 'category', 'price',
+          'priceOnRequest', 'city', 'neighborhood', 'region', 'address',
+          'showAddressPublic', 'builtArea', 'totalArea', 'hectares',
+          'alqueires', 'bedrooms', 'suites', 'bathrooms', 'parkingSpaces',
+          'condoFee', 'iptu', 'ruralDetails', 'description', 'features',
+          'photos', 'video', 'tour360Url', 'model3dUrl', 'floorplans',
+          'applyWatermark', 'featured', 'order', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 40 &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 200 &&
+        data.purpose in ['venda', 'locacao', 'lancamento', 'permuta'] &&
+        data.category in ['casa', 'apartamento', 'cobertura', 'terreno', 'comercial', 'fazenda', 'sitio', 'chacara'] &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 120 &&
+        data.status in ['rascunho', 'publicado', 'oculto'] &&
+        data.featured is bool &&
+        data.order is number &&
+        data.applyWatermark is bool &&
+        data.photos is list && data.photos.size() <= 40 &&
+        data.features is list && data.features.size() <= 30 &&
+        (data.features.size() == 0 || data.features[0] is string) &&
+        (!('floorplans' in data) || (data.floorplans is list && data.floorplans.size() <= 10)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalBool(data, 'priceOnRequest') &&
+        isValidOptionalBool(data, 'showAddressPublic') &&
+        isValidOptionalMap(data, 'ruralDetails') &&
+        isValidOptionalMap(data, 'video') &&
+        isValidOptionalNumber(data, 'price') &&
+        isValidOptionalNumber(data, 'builtArea') &&
+        isValidOptionalNumber(data, 'totalArea') &&
+        isValidOptionalNumber(data, 'hectares') &&
+        isValidOptionalNumber(data, 'alqueires') &&
+        isValidOptionalNumber(data, 'bedrooms') &&
+        isValidOptionalNumber(data, 'suites') &&
+        isValidOptionalNumber(data, 'bathrooms') &&
+        isValidOptionalNumber(data, 'parkingSpaces') &&
+        isValidOptionalNumber(data, 'condoFee') &&
+        isValidOptionalNumber(data, 'iptu') &&
+        isValidOptionalString(data, 'neighborhood', 120) &&
+        isValidOptionalString(data, 'region', 120) &&
+        isValidOptionalString(data, 'address', 240) &&
+        isValidOptionalString(data, 'description', 12000) &&
+        isValidOptionalString(data, 'tour360Url', 600) &&
+        isValidOptionalString(data, 'model3dUrl', 600);
+    }
+
+    function isValidDevelopment(data) {
+      return data.keys().hasAll([
+          'id', 'slug', 'name', 'city', 'workStatus', 'status',
+          'featured', 'order', 'applyWatermark', 'photos',
+          'typologies', 'features', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'name', 'developer', 'city', 'neighborhood',
+          'workStatus', 'expectedDelivery', 'startingPrice', 'description',
+          'features', 'typologies', 'photos', 'video', 'floorplans',
+          'applyWatermark', 'featured', 'order', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 200 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 120 &&
+        data.workStatus in ['lancamento', 'em_obras', 'pronto'] &&
+        data.status in ['rascunho', 'publicado', 'oculto'] &&
+        data.featured is bool &&
+        data.order is number &&
+        data.applyWatermark is bool &&
+        data.photos is list && data.photos.size() <= 40 &&
+        data.typologies is list && data.typologies.size() <= 20 &&
+        data.features is list && data.features.size() <= 30 &&
+        (data.features.size() == 0 || data.features[0] is string) &&
+        (!('floorplans' in data) || (data.floorplans is list && data.floorplans.size() <= 10)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalMap(data, 'video') &&
+        isValidOptionalNumber(data, 'startingPrice') &&
+        isValidOptionalString(data, 'developer', 160) &&
+        isValidOptionalString(data, 'neighborhood', 120) &&
+        isValidOptionalString(data, 'expectedDelivery', 80) &&
+        isValidOptionalString(data, 'description', 12000);
+    }
+
+    function isValidLandingPage(data) {
+      return data.keys().hasAll([
+          'id', 'slug', 'targetType', 'targetId', 'headline',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'targetType', 'targetId', 'headline',
+          'subheadline', 'description', 'bannerUrl', 'ctaText',
+          'seoTitle', 'seoDescription', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.targetType in ['imovel', 'empreendimento'] &&
+        isValidId(data.targetId) &&
+        data.headline is string && data.headline.size() >= 2 && data.headline.size() <= 200 &&
+        data.status in ['rascunho', 'publicado', 'oculto'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'subheadline', 300) &&
+        isValidOptionalString(data, 'description', 6000) &&
+        isValidOptionalString(data, 'bannerUrl', 600) &&
+        isValidOptionalString(data, 'ctaText', 80) &&
+        isValidOptionalString(data, 'seoTitle', 160) &&
+        isValidOptionalString(data, 'seoDescription', 320);
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'phone', 'goal', 'originPage',
+          'consentLgpd', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'phone', 'email', 'goal', 'message',
+          'propertyId', 'propertyTitle', 'propertyCode', 'originPage',
+          'utmSource', 'utmMedium', 'utmCampaign', 'consentLgpd',
+          'status', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 40 &&
+        data.goal is string && data.goal.size() >= 2 && data.goal.size() <= 80 &&
+        data.originPage is string && data.originPage.size() >= 1 && data.originPage.size() <= 300 &&
+        data.consentLgpd == true &&
+        data.status in ['novo', 'em_atendimento', 'agendado', 'convertido', 'perdido'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'email', 160) &&
+        isValidOptionalString(data, 'message', 2000) &&
+        isValidOptionalString(data, 'propertyId', 128) &&
+        isValidOptionalString(data, 'propertyTitle', 220) &&
+        isValidOptionalString(data, 'propertyCode', 40) &&
+        isValidOptionalString(data, 'utmSource', 120) &&
+        isValidOptionalString(data, 'utmMedium', 120) &&
+        isValidOptionalString(data, 'utmCampaign', 120) &&
+        isValidOptionalString(data, 'notes', 2000);
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['type', 'path', 'createdAt']) &&
+        data.keys().hasOnly([
+          'type', 'path', 'targetId', 'targetType',
+          'utmSource', 'utmMedium', 'utmCampaign', 'createdAt'
+        ]) &&
+        data.type in ['page_view', 'whatsapp_click', 'share_click', 'lead_submit'] &&
+        data.path is string && data.path.size() >= 1 && data.path.size() <= 300 &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'targetId', 128) &&
+        isValidOptionalString(data, 'targetType', 40) &&
+        isValidOptionalString(data, 'utmSource', 120) &&
+        isValidOptionalString(data, 'utmMedium', 120) &&
+        isValidOptionalString(data, 'utmCampaign', 120);
+    }
+
+    function isValidAdminAccess(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'name', 'role', 'createdAt']) &&
+        isValidEmailKey(data.email) &&
+        data.role in ['admin', 'editor'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'name', 120);
+    }
+
+    function isValidBackupRecord(data) {
+      return data.keys().hasAll(['id', 'scope', 'payload', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'scope', 'payload', 'createdBy', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.scope in ['siteConfig', 'properties', 'developments', 'landingPages'] &&
+        data.payload is map &&
+        data.createdBy is string && data.createdBy.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'action', 'entityType', 'actorEmail', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'action', 'entityType', 'entityId', 'actorEmail', 'summary', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.action is string && data.action.size() <= 120 &&
+        data.entityType is string && data.entityType.size() <= 60 &&
+        data.actorEmail is string && data.actorEmail.size() <= 160 &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'entityId', 128) &&
+        isValidOptionalString(data, 'summary', 300);
+    }
+
+    function isValidAiJob(data) {
+      return data.keys().hasAll(['id', 'kind', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'kind', 'propertyId', 'status', 'provider', 'resultSummary', 'outputUrl', 'isIllustrative', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.kind in ['photo_analysis', 'cinematic_video'] &&
+        data.status in ['aguardando', 'processando', 'concluida', 'falhou', 'cancelada'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalBool(data, 'isIllustrative') &&
+        isValidOptionalString(data, 'propertyId', 128) &&
+        isValidOptionalString(data, 'provider', 60) &&
+        isValidOptionalString(data, 'resultSummary', 1000) &&
+        isValidOptionalString(data, 'outputUrl', 600);
+    }
+
+    // 4. Collection Rules
+
+    // Health check document for connection verification
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Site configuration (public read, admin write)
+    match /siteConfig/{configId} {
+      allow get: if configId == 'main';
+      allow list: if isAdmin();
+      allow create: if configId == 'main' && isAdmin() && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time;
+      allow update: if configId == 'main' && isAdmin() && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Properties & Farms
+    match /properties/{propertyId} {
+      allow get: if isValidId(propertyId) && (isAdmin() || existing().status == 'publicado');
+      allow list: if isAdmin() || existing().status == 'publicado';
+      allow create: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) &&
+        incoming().id == propertyId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(propertyId) && isAdmin();
+    }
+
+    // Developments
+    match /developments/{developmentId} {
+      allow get: if isValidId(developmentId) && (isAdmin() || existing().status == 'publicado');
+      allow list: if isAdmin() || existing().status == 'publicado';
+      allow create: if isValidId(developmentId) && isAdmin() && isValidDevelopment(incoming()) &&
+        incoming().id == developmentId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(developmentId) && isAdmin() && isValidDevelopment(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(developmentId) && isAdmin();
+    }
+
+    // Landing Pages
+    match /landingPages/{landingId} {
+      allow get: if isValidId(landingId) && (isAdmin() || existing().status == 'publicado');
+      allow list: if isAdmin() || existing().status == 'publicado';
+      allow create: if isValidId(landingId) && isAdmin() && isValidLandingPage(incoming()) &&
+        incoming().id == landingId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(landingId) && isAdmin() && isValidLandingPage(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(landingId) && isAdmin();
+    }
+
+    // Leads (PII isolated: public create only with LGPD consent, admin-only read/update/delete)
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().id == leadId &&
+        incoming().status == 'novo' &&
+        incoming().consentLgpd == true &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(leadId) &&
+        isAdmin() &&
+        isValidLead(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+
+    // Analytics Events (Anonymous public create, admin-only read/delete)
+    match /analyticsEvents/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(eventId) && isValidAnalyticsEvent(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    // Delegated Admin Access (Managed strictly by Primary Admin)
+    match /adminAccess/{email} {
+      allow get: if isValidEmailKey(email) && (isPrimaryAdmin() || (isVerified() && request.auth.token.email == email));
+      allow list: if isPrimaryAdmin();
+      allow create: if isValidEmailKey(email) && isPrimaryAdmin() && isValidAdminAccess(incoming()) &&
+        incoming().email == email &&
+        incoming().createdAt == request.time;
+      allow update: if isValidEmailKey(email) && isPrimaryAdmin() && isValidAdminAccess(incoming()) &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role']);
+      allow delete: if isValidEmailKey(email) && isPrimaryAdmin();
+    }
+
+    // Backups, Audit Logs, and AI Jobs (Admin Only)
+    match /backups/{backupId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(backupId) && isAdmin() && isValidBackupRecord(incoming()) &&
+        incoming().id == backupId && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(backupId) && isAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) &&
+        incoming().id == logId && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /aiJobs/{jobId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(jobId) && isAdmin() && isValidAiJob(incoming()) &&
+        incoming().id == jobId && incoming().createdAt == request.time;
+      allow update: if isValidId(jobId) && isAdmin() && isValidAiJob(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'resultSummary', 'outputUrl', 'isIllustrative']);
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+  }
+}

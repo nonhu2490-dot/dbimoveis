@@ -1,0 +1,8 @@
+{
+  "name": "D.BLANK IMÓVEIS — Denize Blank Guasti",
+  "description": "Plataforma imobiliária de alto padrão e fazendas em Franca e Região (SP). Denize Blank Guasti · CRECI/SP 312206-F.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
