@@ -6,11 +6,11 @@ import { recordAnalyticsEvent } from '../services/dataService';
 import { buildWhatsappHref } from '../utils/formatters';
 
 const NAV_ITEMS = [
-  { label: 'Comprar', target: 'acervo' },
-  { label: 'Empreendimentos', target: 'empreendimentos' },
-  { label: 'Assessoria', target: 'assessoria' },
+  { label: 'Imóveis', target: 'acervo' },
+  { label: 'Lançamentos', target: 'empreendimentos' },
+  { label: 'Serviços', target: 'assessoria' },
   { label: 'Sobre', target: 'sobre' },
-  { label: 'Atendimento', target: 'atendimento' },
+  { label: 'Contato', target: 'atendimento' },
 ];
 
 export const Header: React.FC = () => {
@@ -55,19 +55,21 @@ export const Header: React.FC = () => {
     document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const whatsappHref = buildWhatsappHref(config.whatsappUrl);
+  const whatsappHref = buildWhatsappHref(
+    config.whatsappUrl,
+    `Olá ${config.brokerName}, gostaria de agendar atendimento para encontrar meu imóvel em ${config.cityRegion}.`
+  );
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300 border-b ${
           scrolled
-            ? 'bg-white/92 backdrop-blur-md border-gray-200 shadow-xs'
-            : 'bg-white/85 backdrop-blur-sm border-gray-100'
+            ? 'bg-white/95 backdrop-blur-md border-gray-200 shadow-xs'
+            : 'bg-white/90 backdrop-blur-sm border-gray-100'
         }`}
       >
-        <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
-          {/* Zona 1: Marca (1 linha, limpa) */}
+        <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-6">
           <a
             href="/"
             onClick={(e) => {
@@ -75,26 +77,32 @@ export const Header: React.FC = () => {
               navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#B91C1C] rounded-lg"
+            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#0B2545] rounded-lg"
           >
             {config.logoUrl ? (
-              <img
-                src={config.logoUrl}
-                alt={config.brandName}
-                referrerPolicy="no-referrer"
-                className="h-9 w-auto object-contain max-w-[140px]"
-              />
+              <span className="h-11 px-1.5 rounded-xl bg-[#041428] border border-[#C59B38]/40 flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src={config.logoUrl}
+                  alt={config.brandName}
+                  referrerPolicy="no-referrer"
+                  className="h-9 w-auto object-contain"
+                />
+              </span>
             ) : (
-              <span className="w-9 h-9 rounded-xl border border-gray-200 bg-[#F7F8FA] flex items-center justify-center text-xs font-bold tracking-tight text-[#B91C1C]">
-                DB
+              <span className="w-10 h-10 rounded-xl border border-[#C59B38]/50 bg-[#041428] flex items-center justify-center text-xs font-extrabold tracking-tight text-[#C59B38]">
+                MV
               </span>
             )}
-            <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-[#1F2937] whitespace-nowrap shrink-0">
-              {config.brandName}
-            </span>
+            <div className="leading-tight">
+              <span className="block font-heading text-sm sm:text-base font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap">
+                {config.brandName}
+              </span>
+              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C59B38]">
+                {config.creci}
+              </span>
+            </div>
           </a>
 
-          {/* Zona 2: Links de navegação em linha única */}
           <nav
             className="hidden lg:flex items-center gap-7"
             aria-label="Navegação principal"
@@ -108,13 +116,13 @@ export const Header: React.FC = () => {
                   onClick={() => handleNavClick(item.target)}
                   className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-[#B91C1C]'
-                      : 'text-gray-600 hover:text-[#1F2937]'
+                      ? 'text-[#0B2545] font-semibold'
+                      : 'text-gray-600 hover:text-[#0F172A]'
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#B91C1C] transition-transform duration-300 origin-left ${
+                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#C59B38] transition-transform duration-300 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -123,7 +131,6 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          {/* Zona 3: 1 CTA primário */}
           <div className="flex items-center gap-3 shrink-0">
             {config.whatsappConfirmed && config.whatsappUrl ? (
               <a
@@ -137,20 +144,20 @@ export const Header: React.FC = () => {
                     targetType: 'header_cta',
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#B91C1C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#991B1B] transition whitespace-nowrap shrink-0 min-h-[42px]"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition whitespace-nowrap shrink-0 min-h-[42px]"
               >
-                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Agendar Visita</span>
-                <span className="sm:hidden">Agendar</span>
+                <Calendar className="w-3.5 h-3.5 text-[#C59B38]" aria-hidden="true" />
+                <span className="hidden sm:inline">Falar no WhatsApp</span>
+                <span className="sm:hidden">Contato</span>
               </a>
             ) : (
               <button
                 type="button"
                 onClick={() => handleNavClick('atendimento')}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#B91C1C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#991B1B] transition whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
               >
-                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Agendar</span>
+                <Calendar className="w-3.5 h-3.5 text-[#C59B38]" aria-hidden="true" />
+                <span>Contato</span>
               </button>
             )}
 
@@ -167,7 +174,6 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Menu Mobile Claro */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 pt-20 bg-white lg:hidden overflow-y-auto">
           <div className="p-6 flex flex-col gap-2">
@@ -176,7 +182,7 @@ export const Header: React.FC = () => {
                 key={item.target}
                 type="button"
                 onClick={() => handleNavClick(item.target)}
-                className="w-full text-left py-4 px-4 rounded-2xl text-base font-semibold text-[#1F2937] hover:bg-[#F7F8FA] border-b border-gray-100 cursor-pointer"
+                className="w-full text-left py-4 px-4 rounded-2xl text-base font-semibold text-[#0F172A] hover:bg-[#F7F8FA] border-b border-gray-100 cursor-pointer"
               >
                 {item.label}
               </button>

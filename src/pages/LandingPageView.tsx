@@ -60,7 +60,7 @@ export const LandingPageView: React.FC = () => {
       <div className="min-h-screen bg-white flex flex-col">
         <Header />
         <main className="flex-1 max-w-xl mx-auto px-4 pt-36 pb-24 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
             Oferta
           </p>
           <h1 className="text-3xl font-bold mb-3">Página de oferta indisponível</h1>
@@ -69,7 +69,7 @@ export const LandingPageView: React.FC = () => {
           </p>
           <Link
             to="/"
-            className="inline-block px-7 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider"
+            className="inline-block px-7 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider"
           >
             Ver portfólio completo
           </Link>
@@ -99,7 +99,7 @@ export const LandingPageView: React.FC = () => {
   const whatsappHref = buildWhatsappHref(config.whatsappUrl);
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937]">
+    <div className="min-h-screen bg-white text-[#0F172A]">
       <Header />
       <main className="pt-20">
         <section className="bg-[#F7F8FA] border-b border-gray-200 py-14 sm:py-20">
@@ -107,15 +107,15 @@ export const LandingPageView: React.FC = () => {
             <div className="lg:col-span-6">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-[#B91C1C] mb-5"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-[#0B2545] mb-5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Voltar ao portal</span>
               </Link>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
                 {config.brandName} · Apresentação Exclusiva
               </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1F2937] leading-tight mb-4">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-tight mb-4">
                 {landing.headline}
               </h1>
               {landing.subheadline && (
@@ -124,7 +124,7 @@ export const LandingPageView: React.FC = () => {
                 </p>
               )}
               {targetProperty && (
-                <p className="text-2xl font-extrabold text-[#B91C1C] tabular-nums mb-6">
+                <p className="text-2xl font-extrabold text-[#0B2545] tabular-nums mb-6">
                   {formatCurrencyBRL(targetProperty.price, targetProperty.priceOnRequest)}
                 </p>
               )}
@@ -134,7 +134,7 @@ export const LandingPageView: React.FC = () => {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#991B1B]"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830]"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{landing.ctaText || config.ctaLabel}</span>
@@ -143,7 +143,7 @@ export const LandingPageView: React.FC = () => {
                 {targetProperty && (
                   <Link
                     to={`/imovel/${targetProperty.slug}`}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#1F2937]"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#0F172A]"
                   >
                     Ver ficha completa
                   </Link>
@@ -168,7 +168,7 @@ export const LandingPageView: React.FC = () => {
 
         <section className="py-16 max-w-[1280px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="text-2xl font-bold text-[#1F2937]">Detalhes da Oportunidade</h2>
+            <h2 className="text-2xl font-bold text-[#0F172A]">Detalhes da Oportunidade</h2>
             <p className="text-base text-gray-600 leading-relaxed whitespace-pre-line">
               {landing.description ||
                 targetProperty?.description ||
@@ -199,7 +199,7 @@ export const LandingPageView: React.FC = () => {
               propertyTitle={landing.headline}
               propertyCode={targetProperty?.code}
               defaultGoal="Agendar visita"
-              defaultMessage={`Olá Denize, vi a página "${landing.headline}" e gostaria de mais informações.`}
+              defaultMessage={`Olá ${config.brokerName}, vi a página "${landing.headline}" e gostaria de mais informações.`}
               originPage={`/oferta/${landing.slug}`}
             />
           </div>

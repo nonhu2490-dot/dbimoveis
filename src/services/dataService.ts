@@ -74,24 +74,55 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
       return INITIAL_SITE_CONFIG;
     }
     const data = snap.data() as Partial<SiteConfig>;
-    const legacyWhatsappUrl = 'https://wa.me/message/6SWZEFSS64H5O1';
+
+    const isLegacyBrand =
+      !data.brandName ||
+      /d\.?blank/i.test(data.brandName) ||
+      /denize/i.test(data.brokerName || '') ||
+      /312206/i.test(data.creci || '') ||
+      /denizeblank/i.test(data.instagramHandle || '') ||
+      /franca/i.test(data.cityRegion || '');
+
+    if (isLegacyBrand) {
+      return INITIAL_SITE_CONFIG;
+    }
+
+    const legacyWhatsappUrls = new Set([
+      'https://wa.me/message/6SWZEFSS64H5O1',
+      'https://wa.me/5516981221986',
+    ]);
     const resolvedWhatsappUrl =
-      !data.whatsappUrl || data.whatsappUrl === legacyWhatsappUrl
+      !data.whatsappUrl || legacyWhatsappUrls.has(data.whatsappUrl)
         ? INITIAL_SITE_CONFIG.whatsappUrl
         : data.whatsappUrl;
-    const resolvedPublicPhone = data.publicPhone || INITIAL_SITE_CONFIG.publicPhone;
+    const resolvedPublicPhone =
+      !data.publicPhone || data.publicPhone.includes('98122')
+        ? INITIAL_SITE_CONFIG.publicPhone
+        : data.publicPhone;
+    const resolvedBrokerPhoto =
+      !data.brokerPhotoUrl || /denize/i.test(data.brokerPhotoUrl)
+        ? INITIAL_SITE_CONFIG.brokerPhotoUrl
+        : data.brokerPhotoUrl;
+    const resolvedLogo =
+      !data.logoUrl || /dblank/i.test(data.logoUrl)
+        ? INITIAL_SITE_CONFIG.logoUrl
+        : data.logoUrl;
+    const resolvedFavicon =
+      !data.faviconUrl || /dblank/i.test(data.faviconUrl)
+        ? INITIAL_SITE_CONFIG.faviconUrl
+        : data.faviconUrl;
 
     return {
       ...INITIAL_SITE_CONFIG,
       ...data,
       whatsappUrl: resolvedWhatsappUrl,
       publicPhone: resolvedPublicPhone,
-      brokerPhotoUrl: data.brokerPhotoUrl || INITIAL_SITE_CONFIG.brokerPhotoUrl,
-      logoUrl: data.logoUrl || INITIAL_SITE_CONFIG.logoUrl,
-      logoHasTransparency: data.logoUrl
-        ? Boolean(data.logoHasTransparency)
-        : INITIAL_SITE_CONFIG.logoHasTransparency,
-      faviconUrl: data.faviconUrl || INITIAL_SITE_CONFIG.faviconUrl,
+      brokerPhotoUrl: resolvedBrokerPhoto,
+      logoUrl: resolvedLogo,
+      logoHasTransparency: resolvedLogo === INITIAL_SITE_CONFIG.logoUrl
+        ? INITIAL_SITE_CONFIG.logoHasTransparency
+        : Boolean(data.logoHasTransparency),
+      faviconUrl: resolvedFavicon,
       theme: {
         ...INITIAL_SITE_CONFIG.theme,
         ...(data.theme || {}),

@@ -42,89 +42,140 @@ function clearFailure(ip: string) {
   failedAttempts.delete(ip);
 }
 
+async function readJsonBody(req: any): Promise<Record<string, any>> {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    return req.body;
+  }
+  if (typeof req.body === 'string') {
+    try {
+      return JSON.parse(req.body);
+    } catch {
+      return {};
+    }
+  }
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString('utf8'));
+    } catch {
+      return {};
+    }
+  }
+  if (typeof req.on !== 'function') {
+    return {};
+  }
+  return new Promise((resolve) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size <= 64 * 1024) {
+        chunks.push(Buffer.from(chunk));
+      }
+    });
+    req.on('end', () => {
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8').trim();
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        resolve({});
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
 export default async function handler(req: any, res: any) {
   res.setHeader('Cache-Control', 'no-store');
 
-  if (req.method === 'GET') {
-    const status = getPasswordAuthStatus();
-    const authHeader = req.headers?.['authorization'] || req.headers?.['Authorization'];
-    let session: { active: boolean; email?: string } = { active: false };
+  try {
+    if (req.method === 'GET') {
+      const status = getPasswordAuthStatus();
+      const authHeader = req.headers?.['authorization'] || req.headers?.['Authorization'];
+      let session: { active: boolean; email?: string } = { active: false };
 
-    if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {
-      const check = await verifyAdminRequest(req.headers);
-      if (check.authorized && check.email) {
-        session = { active: true, email: check.email };
+      if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {
+        const check = await verifyAdminRequest(req.headers);
+        if (check.authorized && check.email) {
+          session = { active: true, email: check.email };
+        }
       }
-    }
 
-    res.status(200).json({
-      ok: true,
-      ...status,
-      session,
-    });
-    return;
-  }
-
-  if (req.method === 'POST') {
-    const ip = getClientIp(req);
-    if (!checkRateLimit(ip)) {
-      res.status(429).json({
-        ok: false,
-        error: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.',
+      res.status(200).json({
+        ok: true,
+        ...status,
+        session,
       });
       return;
     }
 
-    const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
-    const password = typeof req.body?.password === 'string' ? req.body.password : '';
-
-    if (!email || !password) {
-      res.status(400).json({
-        ok: false,
-        error: 'Preencha o e-mail e a senha administrativa.',
-      });
-      return;
-    }
-
-    const status = getPasswordAuthStatus();
-
-    // First-run bootstrap: ONLY when neither env ADMIN_SENHA nor a prior claimed hash exists.
-    if (!status.envConfigured && !status.claimed) {
-      const claimRes = claimFirstRunCredentials(email, password);
-      if (claimRes.ok) {
-        clearFailure(ip);
-        const { token, expiresAt } = createAdminSessionToken(claimRes.email);
-        res.status(200).json({
-          ok: true,
-          email: claimRes.email,
-          token,
-          expiresAt,
+    if (req.method === 'POST') {
+      const ip = getClientIp(req);
+      if (!checkRateLimit(ip)) {
+        res.status(429).json({
+          ok: false,
+          error: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.',
         });
         return;
       }
-      // If another request raced and claimed/configured concurrently, fall through to normal login verify.
-    }
 
-    const loginRes = verifyPasswordLogin(email, password);
-    if (!loginRes.ok) {
-      recordFailure(ip);
-      res.status(401).json({
-        ok: false,
-        error: loginRes.reason,
+      const body = await readJsonBody(req);
+      const email = typeof body?.email === 'string' ? body.email.trim() : '';
+      const password = typeof body?.password === 'string' ? body.password : '';
+
+      if (!email || !password) {
+        res.status(400).json({
+          ok: false,
+          error: 'Preencha o e-mail e a senha administrativa.',
+        });
+        return;
+      }
+
+      const status = getPasswordAuthStatus();
+
+      // First-run bootstrap: ONLY when neither env ADMIN_SENHA nor a prior claimed hash exists.
+      if (!status.envConfigured && !status.claimed) {
+        const claimRes = claimFirstRunCredentials(email, password);
+        if (claimRes.ok) {
+          clearFailure(ip);
+          const { token, expiresAt } = createAdminSessionToken(claimRes.email);
+          res.status(200).json({
+            ok: true,
+            email: claimRes.email,
+            token,
+            expiresAt,
+          });
+          return;
+        }
+        // If another request raced and claimed/configured concurrently, fall through to normal login verify.
+      }
+
+      const loginRes = verifyPasswordLogin(email, password);
+      if (!loginRes.ok) {
+        recordFailure(ip);
+        res.status(401).json({
+          ok: false,
+          error: loginRes.reason,
+        });
+        return;
+      }
+
+      clearFailure(ip);
+      const { token, expiresAt } = createAdminSessionToken(loginRes.email);
+      res.status(200).json({
+        ok: true,
+        email: loginRes.email,
+        token,
+        expiresAt,
       });
       return;
     }
 
-    clearFailure(ip);
-    const { token, expiresAt } = createAdminSessionToken(loginRes.email);
-    res.status(200).json({
-      ok: true,
-      email: loginRes.email,
-      token,
-      expiresAt,
+    res.status(405).json({ error: 'Método não permitido.' });
+  } catch (err) {
+    console.error('Erro inesperado em /api/admin-login:', err);
+    res.status(500).json({
+      ok: false,
+      error: 'Erro interno ao processar autenticação no servidor.',
     });
-    return;
   }
-
-  res.status(405).json({ error: 'Método não permitido.' });
 }

@@ -77,15 +77,15 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               onKeyDown={(e) => {
                 if (e.key === 'Enter') onSubmitSearch();
               }}
-              placeholder="Digite o código do imóvel ou fazenda (ex.: DB-104)"
-              className="w-full bg-transparent text-sm text-[#1F2937] placeholder:text-gray-400 focus:outline-none"
+              placeholder="Digite o código do imóvel (ex.: MV-01)"
+              className="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-gray-400 focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onSubmitSearch}
-              className="flex-1 sm:flex-initial px-6 py-3.5 rounded-full bg-[#B91C1C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#991B1B] transition cursor-pointer whitespace-nowrap"
+              className="flex-1 sm:flex-initial px-6 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition cursor-pointer whitespace-nowrap"
             >
               Buscar código
             </button>
@@ -120,7 +120,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               onChange={(e) =>
                 onChange({ ...filters, purpose: e.target.value as '' | PropertyPurpose })
               }
-              className="w-full appearance-none bg-[#F7F8FA] hover:bg-gray-100 rounded-2xl px-4 py-3.5 pr-9 text-sm font-medium text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/30 cursor-pointer"
+              className="w-full appearance-none bg-[#F7F8FA] hover:bg-gray-100 rounded-2xl px-4 py-3.5 pr-9 text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 cursor-pointer"
             >
               <option value="">Pretensão: Todos</option>
               {(Object.keys(PURPOSE_LABELS) as PropertyPurpose[]).map((p) => (
@@ -137,7 +137,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             <button
               type="button"
               onClick={() => setTypeMenuOpen(!typeMenuOpen)}
-              className="w-full flex items-center justify-between gap-2 bg-[#F7F8FA] hover:bg-gray-100 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#1F2937] transition cursor-pointer"
+              className="w-full flex items-center justify-between gap-2 bg-[#F7F8FA] hover:bg-gray-100 rounded-2xl px-4 py-3.5 text-sm font-medium text-[#0F172A] transition cursor-pointer"
               aria-expanded={typeMenuOpen}
             >
               <span className="truncate">
@@ -159,7 +159,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                         onChange({ ...filters, category: '' });
                         setTypeMenuOpen(false);
                       }}
-                      className="text-xs text-[#B91C1C] font-semibold hover:underline cursor-pointer"
+                      className="text-xs text-[#0B2545] font-semibold hover:underline cursor-pointer"
                     >
                       Todos
                     </button>
@@ -178,8 +178,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                         }}
                         className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold transition cursor-pointer ${
                           active
-                            ? 'bg-[#B91C1C] text-white'
-                            : 'bg-[#F7F8FA] text-[#1F2937] hover:bg-gray-100'
+                            ? 'bg-[#0B2545] text-white'
+                            : 'bg-[#F7F8FA] text-[#0F172A] hover:bg-gray-100'
                         }`}
                       >
                         {CATEGORY_LABELS[cat]}
@@ -202,7 +202,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 if (e.key === 'Enter') onSubmitSearch();
               }}
               placeholder="Condomínio, região, bairro ou cidade"
-              className="w-full bg-transparent text-sm text-[#1F2937] placeholder:text-gray-400 focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#0F172A] placeholder:text-gray-400 focus:outline-none"
             />
             {filters.query && (
               <button
@@ -222,7 +222,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             onClick={() => setMoreOpen(!moreOpen)}
             className={`inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl border text-xs font-semibold uppercase tracking-wider transition cursor-pointer whitespace-nowrap ${
               moreOpen
-                ? 'border-[#B91C1C] text-[#B91C1C] bg-[#B91C1C]/5'
+                ? 'border-[#0B2545] text-[#0B2545] bg-[#0B2545]/5'
                 : 'border-gray-200 text-gray-700 hover:border-gray-300'
             }`}
           >
@@ -234,7 +234,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           <button
             type="button"
             onClick={onSubmitSearch}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B91C1C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#991B1B] transition cursor-pointer whitespace-nowrap min-h-[46px]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition cursor-pointer whitespace-nowrap min-h-[46px]"
           >
             <Search className="w-4 h-4" />
             <span>Encontrar imóvel</span>
@@ -251,7 +251,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               <select
                 value={filters.city}
                 onChange={(e) => onChange({ ...filters, city: e.target.value })}
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
               >
                 <option value="">Todas as cidades</option>
                 {availableCities.map((c) => (
@@ -269,7 +269,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               <select
                 value={filters.neighborhood}
                 onChange={(e) => onChange({ ...filters, neighborhood: e.target.value })}
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
               >
                 <option value="">Todos os bairros</option>
                 {availableNeighborhoods.map((n) => (
@@ -289,7 +289,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 onChange={(e) =>
                   onChange({ ...filters, minBedrooms: Number(e.target.value) })
                 }
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
               >
                 <option value={0}>Qualquer</option>
                 <option value={1}>1+ quartos</option>
@@ -308,7 +308,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 onChange={(e) =>
                   onChange({ ...filters, minSuites: Number(e.target.value) })
                 }
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
               >
                 <option value={0}>Qualquer</option>
                 <option value={1}>1+ suítes</option>
@@ -327,7 +327,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 onChange={(e) =>
                   onChange({ ...filters, minParking: Number(e.target.value) })
                 }
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
               >
                 <option value={0}>Qualquer</option>
                 <option value={1}>1+ vagas</option>
@@ -352,13 +352,13 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   })
                 }
                 placeholder="Ex.: 3500000"
-                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none tabular-nums"
+                className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none tabular-nums"
               />
             </div>
 
             {isRuralSelected ? (
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#B91C1C] mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#0B2545] mb-1">
                   Área rural mínima (ha)
                 </label>
                 <input
@@ -373,7 +373,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     })
                   }
                   placeholder="Ex.: 50 ha"
-                  className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none tabular-nums"
+                  className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none tabular-nums"
                 />
               </div>
             ) : (
@@ -389,7 +389,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                       sortBy: e.target.value as SearchFilters['sortBy'],
                     })
                   }
-                  className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#1F2937] focus:outline-none"
+                  className="w-full rounded-xl bg-[#F7F8FA] px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none"
                 >
                   <option value="relevancia">Relevância</option>
                   <option value="menor_preco">Menor preço</option>
@@ -407,7 +407,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   onReset();
                   setMoreOpen(false);
                 }}
-                className="w-full py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:border-[#B91C1C] hover:text-[#B91C1C] transition cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
               >
                 Limpar filtros
               </button>
@@ -421,7 +421,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <button
           type="button"
           onClick={() => setCodeMode(true)}
-          className="hover:text-[#B91C1C] underline underline-offset-4 transition cursor-pointer"
+          className="hover:text-[#0B2545] underline underline-offset-4 transition cursor-pointer"
         >
           Busca por código
         </button>
@@ -429,7 +429,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <button
           type="button"
           onClick={() => handleQuickPurpose('permuta')}
-          className="hover:text-[#B91C1C] transition cursor-pointer"
+          className="hover:text-[#0B2545] transition cursor-pointer"
         >
           Troca e Permuta
         </button>
@@ -437,7 +437,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <button
           type="button"
           onClick={() => handleQuickPurpose('lancamento')}
-          className="hover:text-[#B91C1C] transition cursor-pointer"
+          className="hover:text-[#0B2545] transition cursor-pointer"
         >
           Lançamentos
         </button>

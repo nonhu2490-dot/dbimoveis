@@ -2,13 +2,13 @@
 
 @layer base {
   :root {
-    --db-primary: #B91C1C;
-    --db-secondary: #1F2937;
-    --db-accent: #B08D4C;
+    --db-primary: #0B2545;
+    --db-secondary: #0F172A;
+    --db-accent: #C59B38;
     --db-bg: #FFFFFF;
     --db-surface: #F7F8FA;
-    --db-form-bg: #FAF6EE;
-    --db-text: #1F2937;
+    --db-form-bg: #FAF8F3;
+    --db-text: #0F172A;
     --db-font-heading: 'Manrope', system-ui, sans-serif;
     --db-font-body: 'Manrope', system-ui, sans-serif;
   }

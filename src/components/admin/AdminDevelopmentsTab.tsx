@@ -34,7 +34,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
       slug: '',
       name: '',
       developer: '',
-      city: 'Franca',
+      city: 'Campina Grande',
       neighborhood: '',
       workStatus: 'lancamento',
       expectedDelivery: '',
@@ -330,7 +330,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
         {/* Fotos */}
         <div className="space-y-3">
           <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F7F8FA] border border-gray-200 text-xs font-bold cursor-pointer">
-            <ImagePlus className="w-4 h-4 text-[#B91C1C]" />
+            <ImagePlus className="w-4 h-4 text-[#0B2545]" />
             <span>{uploading ? 'Enviando...' : 'Enviar fotos do empreendimento'}</span>
             <input
               type="file"
@@ -363,7 +363,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
           <button
             type="submit"
             disabled={saving}
-            className="px-7 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="px-7 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             {saving ? 'Salvando...' : 'Salvar Empreendimento'}
           </button>
@@ -378,7 +378,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
         <button
           type="button"
           onClick={startNew}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Empreendimento</span>
@@ -400,8 +400,8 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
                 <p className="text-xs font-bold uppercase text-gray-400">
                   {dev.status} · {dev.city}
                 </p>
-                <h3 className="font-bold text-[#1F2937]">{dev.name}</h3>
-                <p className="text-xs font-bold text-[#B91C1C]">
+                <h3 className="font-bold text-[#0F172A]">{dev.name}</h3>
+                <p className="text-xs font-bold text-[#0B2545]">
                   {dev.startingPrice
                     ? `A partir de ${formatCurrencyBRL(dev.startingPrice)}`
                     : 'Sob consulta'}

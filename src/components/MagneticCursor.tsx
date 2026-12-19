@@ -106,12 +106,12 @@ export const MagneticCursor: React.FC = () => {
       style={{ willChange: 'transform' }}
     >
       {label ? (
-        <div className="px-3.5 py-2 rounded-full bg-white/95 border border-gray-200 shadow-[0_10px_28px_rgba(15,23,42,0.14)] flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1F2937] whitespace-nowrap">
+        <div className="px-3.5 py-2 rounded-full bg-white/95 border border-gray-200 shadow-[0_10px_28px_rgba(15,23,42,0.14)] flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0F172A] whitespace-nowrap">
           <span>{label}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-[#B91C1C]" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#0B2545]" />
         </div>
       ) : (
-        <div className="w-3 h-3 rounded-full border border-[#B91C1C]/70 bg-white/70" />
+        <div className="w-3 h-3 rounded-full border border-[#0B2545]/70 bg-white/70" />
       )}
     </div>
   );

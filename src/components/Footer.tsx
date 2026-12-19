@@ -8,43 +8,46 @@ import { buildWhatsappHref } from '../utils/formatters';
 export const Footer: React.FC = () => {
   const { config } = useAppContext();
   const year = new Date().getFullYear();
-  const whatsappHref = buildWhatsappHref(config.whatsappUrl);
+  const whatsappHref = buildWhatsappHref(
+    config.whatsappUrl,
+    `Olá ${config.brokerName}, vim pelo site e gostaria de mais informações sobre imóveis em ${config.cityRegion}.`
+  );
 
   return (
-    <footer className="bg-white border-t border-gray-200 text-[#1F2937]">
+    <footer className="bg-white border-t border-gray-200 text-[#0F172A]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Coluna 1: Marca + CRECI + Região */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               {config.logoUrl ? (
-                <img
-                  src={config.logoUrl}
-                  alt={config.brandName}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-9 w-auto object-contain"
-                />
+                <span className="h-11 px-1.5 rounded-xl bg-[#041428] border border-[#C59B38]/40 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img
+                    src={config.logoUrl}
+                    alt={config.brandName}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="h-9 w-auto object-contain"
+                  />
+                </span>
               ) : (
-                <span className="w-9 h-9 rounded-xl border border-gray-200 bg-[#F7F8FA] flex items-center justify-center text-xs font-bold text-[#B91C1C]">
-                  DB
+                <span className="w-10 h-10 rounded-xl border border-[#C59B38]/50 bg-[#041428] flex items-center justify-center text-xs font-extrabold text-[#C59B38]">
+                  MV
                 </span>
               )}
               <div>
-                <p className="font-bold text-base text-[#1F2937]">{config.brandName}</p>
-                <p className="text-xs text-gray-500">{config.brokerName}</p>
+                <p className="font-bold text-base text-[#0F172A]">{config.brandName}</p>
+                <p className="text-xs text-gray-500">Corretor de Imóveis · @casaparaibananeg.imobiliarios</p>
               </div>
             </div>
             <p className="text-sm text-gray-600 leading-relaxed mb-3">
-              {config.specialty} · {config.cityRegion}
+              {config.phrase1} {config.cityRegion}
             </p>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B91C1C]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0B2545]">
               {config.creci}
             </p>
           </div>
 
-          {/* Coluna 2: Contato Direto e Canais Oficiais */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400 mb-4">
               Contato Direto
@@ -65,7 +68,7 @@ export const Footer: React.FC = () => {
                   className="flex items-center gap-2.5 text-[#15803D] font-semibold hover:underline"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp Direto · {config.ctaLabel}</span>
+                  <span>WhatsApp · {config.publicPhone || 'Atendimento Direto'}</span>
                 </a>
               )}
 
@@ -74,7 +77,7 @@ export const Footer: React.FC = () => {
                   href={config.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 hover:text-[#B91C1C] transition"
+                  className="flex items-center gap-2.5 hover:text-[#0B2545] transition"
                 >
                   <Instagram className="w-4 h-4 shrink-0" />
                   <span>Instagram {config.instagramHandle}</span>
@@ -84,7 +87,7 @@ export const Footer: React.FC = () => {
               {config.publicPhone && (
                 <a
                   href={`tel:${config.publicPhone.replace(/[^\d+]/g, '')}`}
-                  className="flex items-center gap-2.5 hover:text-[#B91C1C] transition"
+                  className="flex items-center gap-2.5 hover:text-[#0B2545] transition"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
                   <span>{config.publicPhone}</span>
@@ -94,7 +97,7 @@ export const Footer: React.FC = () => {
               {config.publicEmail && (
                 <a
                   href={`mailto:${config.publicEmail}`}
-                  className="flex items-center gap-2.5 hover:text-[#B91C1C] transition"
+                  className="flex items-center gap-2.5 hover:text-[#0B2545] transition"
                 >
                   <Mail className="w-4 h-4 shrink-0" />
                   <span>{config.publicEmail}</span>
@@ -110,28 +113,27 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Coluna 3: Navegação & Privacidade */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400 mb-4">
               Navegação
             </p>
             <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-gray-600">
-              <a href="/#acervo" className="hover:text-[#B91C1C] transition">
-                Portfólio
+              <a href="/#acervo" className="hover:text-[#0B2545] transition">
+                Imóveis
               </a>
-              <a href="/#empreendimentos" className="hover:text-[#B91C1C] transition">
-                Empreendimentos
+              <a href="/#empreendimentos" className="hover:text-[#0B2545] transition">
+                Lançamentos
               </a>
-              <a href="/#assessoria" className="hover:text-[#B91C1C] transition">
-                Assessoria
+              <a href="/#assessoria" className="hover:text-[#0B2545] transition">
+                Serviços
               </a>
-              <a href="/#sobre" className="hover:text-[#B91C1C] transition">
-                Sobre a Corretora
+              <a href="/#sobre" className="hover:text-[#0B2545] transition">
+                Sobre o Corretor
               </a>
-              <a href="/#atendimento" className="hover:text-[#B91C1C] transition">
+              <a href="/#atendimento" className="hover:text-[#0B2545] transition">
                 Atendimento
               </a>
-              <Link to="/privacidade" className="hover:text-[#B91C1C] transition flex items-center gap-1">
+              <Link to="/privacidade" className="hover:text-[#0B2545] transition flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Privacidade (LGPD)</span>
               </Link>
@@ -140,7 +142,6 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Barra inferior */}
       <div className="border-t border-gray-100 bg-[#F7F8FA]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-4 pb-20 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
           <p>
@@ -150,7 +151,7 @@ export const Footer: React.FC = () => {
             <span>{config.creci}</span>
             <Link
               to="/admin"
-              className="font-semibold uppercase tracking-[0.14em] text-gray-400 hover:text-[#B91C1C] transition"
+              className="font-semibold uppercase tracking-[0.14em] text-gray-400 hover:text-[#0B2545] transition"
             >
               Painel Admin
             </Link>

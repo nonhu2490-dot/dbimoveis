@@ -59,12 +59,12 @@ export const AlgorithmicBackdrop: React.FC = () => {
         ctx.stroke();
       }
 
-      // Parametric architectural arcs (crimson & champagne gold)
+      // Parametric architectural arcs (navy & champagne gold)
       const cx = w * 0.78;
       const cy = h * 0.48;
       const drift = prefersReduced ? 0 : Math.sin(t * 0.6) * 8;
 
-      ctx.strokeStyle = 'rgba(185, 28, 28, 0.14)';
+      ctx.strokeStyle = 'rgba(11, 37, 69, 0.14)';
       ctx.lineWidth = 1.5;
       for (let i = 1; i <= 4; i++) {
         ctx.beginPath();
@@ -72,7 +72,7 @@ export const AlgorithmicBackdrop: React.FC = () => {
         ctx.stroke();
       }
 
-      ctx.strokeStyle = 'rgba(176, 141, 76, 0.25)';
+      ctx.strokeStyle = 'rgba(197, 155, 56, 0.28)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx - 80, cy + 40 - drift, 180, -Math.PI * 0.4, Math.PI * 0.8);

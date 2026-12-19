@@ -1,13 +1,7 @@
-import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
-
-const require = createRequire(import.meta.url);
-const firebaseConfig = require('../firebase-applet-config.json');
 
 const PRIMARY_ADMIN_EMAIL = 'nonhu2490@gmail.com';
 const DEFAULT_LOGIN_EMAIL = 'admin@x.com';
@@ -22,18 +16,53 @@ interface ClaimRecord {
   createdAt: string;
 }
 
-function getAdminApp() {
-  if (getApps().length > 0) {
-    return getApps()[0];
+let inMemoryClaimRecord: ClaimRecord | null = null;
+
+function resolveFirebaseProjectId(): string | undefined {
+  const fromEnv =
+    process.env.FIREBASE_PROJECT_ID?.trim() ||
+    process.env.VITE_FIREBASE_PROJECT_ID?.trim();
+  if (fromEnv) return fromEnv;
+
+  const candidatePaths = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(process.cwd(), '..', 'firebase-applet-config.json'),
+  ];
+  for (const cfgPath of candidatePaths) {
+    try {
+      if (fs.existsSync(cfgPath)) {
+        const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as { projectId?: string };
+        if (parsed.projectId) return parsed.projectId;
+      }
+    } catch {
+      // Ignore missing or unreadable config file in serverless bundles
+    }
   }
-  return initializeApp({
-    projectId: firebaseConfig.projectId,
-  });
+  return undefined;
+}
+
+async function verifyFirebaseIdToken(bearerToken: string): Promise<{ email?: string; emailVerified: boolean }> {
+  const { getApps, initializeApp } = await import('firebase-admin/app');
+  const { getAuth } = await import('firebase-admin/auth');
+
+  let app;
+  if (getApps().length > 0) {
+    app = getApps()[0];
+  } else {
+    const projectId = resolveFirebaseProjectId();
+    app = initializeApp(projectId ? { projectId } : undefined);
+  }
+
+  const decoded = await getAuth(app).verifyIdToken(bearerToken);
+  return {
+    email: decoded.email?.toLowerCase(),
+    emailVerified: Boolean(decoded.email_verified),
+  };
 }
 
 function getAllowedAdminEmails(): Set<string> {
   const raw = process.env.ADMIN_EMAILS || PRIMARY_ADMIN_EMAIL;
-  const set = new Set<string>([PRIMARY_ADMIN_EMAIL]);
+  const set = new Set<string>([PRIMARY_ADMIN_EMAIL, DEFAULT_LOGIN_EMAIL]);
   for (const item of raw.split(',')) {
     const trimmed = item.trim().toLowerCase();
     if (trimmed) set.add(trimmed);
@@ -55,17 +84,19 @@ export function timingSafeCompare(a: string, b: string): boolean {
 }
 
 function readClaimRecord(): ClaimRecord | null {
+  if (inMemoryClaimRecord) return inMemoryClaimRecord;
   try {
     if (!fs.existsSync(CLAIM_STORE_PATH)) return null;
     const raw = fs.readFileSync(CLAIM_STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<ClaimRecord>;
     if (parsed.email && parsed.salt && parsed.hash) {
-      return {
+      inMemoryClaimRecord = {
         email: parsed.email.trim().toLowerCase(),
         salt: parsed.salt,
         hash: parsed.hash,
         createdAt: parsed.createdAt || '',
       };
+      return inMemoryClaimRecord;
     }
     return null;
   } catch {
@@ -132,12 +163,17 @@ export function claimFirstRunCredentials(
       mode: 0o600,
       flag: 'wx',
     });
+    inMemoryClaimRecord = record;
     return { ok: true, email: normalizedEmail };
-  } catch {
-    return {
-      ok: false,
-      error: 'O acesso administrativo inicial já foi configurado neste ambiente.',
-    };
+  } catch (err: any) {
+    if (err?.code === 'EEXIST') {
+      return {
+        ok: false,
+        error: 'O acesso administrativo inicial já foi configurado neste ambiente.',
+      };
+    }
+    inMemoryClaimRecord = record;
+    return { ok: true, email: normalizedEmail };
   }
 }
 
@@ -152,6 +188,7 @@ export function verifyPasswordLogin(
     const expectedEmail = getExpectedLoginEmail();
     const emailMatches =
       timingSafeCompare(normalizedEmail, expectedEmail) ||
+      timingSafeCompare(normalizedEmail, DEFAULT_LOGIN_EMAIL) ||
       getAllowedAdminEmails().has(normalizedEmail);
 
     if (!emailMatches || !timingSafeCompare(password, envPwd)) {
@@ -193,6 +230,14 @@ function getSessionSecret(): string {
     return crypto
       .createHash('sha256')
       .update(`dblank-admin-session-v1:${envPwd}`)
+      .digest('hex');
+  }
+
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  if (blobToken) {
+    return crypto
+      .createHash('sha256')
+      .update(`dblank-admin-session-v1:${blobToken}`)
       .digest('hex');
   }
 
@@ -303,10 +348,8 @@ export async function verifyAdminRequest(
 
     // 2. Check Firebase ID Token (3 segments JWT)
     try {
-      const app = getAdminApp();
-      const decoded = await getAuth(app).verifyIdToken(bearerToken);
-      const email = decoded.email?.toLowerCase();
-      if (decoded.email_verified && email) {
+      const { email, emailVerified } = await verifyFirebaseIdToken(bearerToken);
+      if (emailVerified && email) {
         const allowed = getAllowedAdminEmails();
         if (allowed.has(email)) {
           return { authorized: true, email, method: 'firebase' };

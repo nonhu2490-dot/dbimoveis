@@ -171,7 +171,7 @@ export const AdminLandingPagesTab: React.FC<{
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-7 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="px-7 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             Salvar Landing Page
           </button>
@@ -190,7 +190,7 @@ export const AdminLandingPagesTab: React.FC<{
           type="button"
           disabled={publishedProps.length === 0 && publishedDevs.length === 0}
           onClick={startFromTarget}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider disabled:opacity-40 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Landing Page</span>
@@ -212,7 +212,7 @@ export const AdminLandingPagesTab: React.FC<{
                 <p className="text-xs font-mono-code text-gray-500">
                   /oferta/{lp.slug} · <span className="uppercase font-bold">{lp.status}</span>
                 </p>
-                <h3 className="font-bold text-[#1F2937]">{lp.headline}</h3>
+                <h3 className="font-bold text-[#0F172A]">{lp.headline}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -312,7 +312,7 @@ export const AdminLeadsTab: React.FC<{
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `leads-dblank-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `leads-marcio-venancio-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -364,12 +364,12 @@ export const AdminLeadsTab: React.FC<{
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-bold text-[#1F2937]">{lead.name}</h3>
+                  <h3 className="font-bold text-[#0F172A]">{lead.name}</h3>
                   <p className="text-xs text-gray-600">
                     {lead.phone} {lead.email ? `· ${lead.email}` : ''} · Origem: {lead.originPage}
                   </p>
                   {lead.propertyTitle && (
-                    <p className="text-xs font-semibold text-[#B91C1C] mt-1">
+                    <p className="text-xs font-semibold text-[#0B2545] mt-1">
                       Interesse: {lead.propertyTitle} {lead.propertyCode ? `(${lead.propertyCode})` : ''}
                     </p>
                   )}

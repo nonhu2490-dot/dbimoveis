@@ -36,7 +36,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, isTestProp
     .filter(Boolean)
     .join(' · ');
 
-  const whatsappMessage = `Olá Denize, gostaria de mais informações sobre: ${property.title} (Cód. ${property.code}).`;
+  const whatsappMessage = `Olá ${config.brokerName.split(' ')[0] || 'Márcio'}, gostaria de mais informações sobre: ${property.title} (Cód. ${property.code}).`;
   const whatsappHref = buildWhatsappHref(config.whatsappUrl, whatsappMessage);
 
   const handleMouseEnter = () => {
@@ -103,11 +103,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, isTestProp
         {/* Selos do topo */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#B91C1C] text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#0B2545] text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
               {PURPOSE_LABELS[property.purpose]}
             </span>
             {isTestProperty && (
-              <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-[#1F2937] border border-gray-200 text-[10px] font-bold uppercase tracking-wider shadow-xs">
+              <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-[#0F172A] border border-gray-200 text-[10px] font-bold uppercase tracking-wider shadow-xs">
                 Exemplo de Teste
               </span>
             )}
@@ -115,12 +115,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, isTestProp
 
           <div className="flex items-center gap-2">
             {hasRealVideo ? (
-              <span className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs text-[#1F2937] flex items-center justify-center shadow-xs">
+              <span className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs text-[#0F172A] flex items-center justify-center shadow-xs">
                 <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
               </span>
             ) : (
-              <span className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs text-[#1F2937] flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <ArrowUpRight className="w-4 h-4 text-[#B91C1C]" />
+              <span className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs text-[#0F172A] flex items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <ArrowUpRight className="w-4 h-4 text-[#0B2545]" />
               </span>
             )}
           </div>
@@ -138,12 +138,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, isTestProp
           </div>
 
           <Link to={`/imovel/${property.slug}`}>
-            <h3 className="text-lg sm:text-xl font-semibold text-[#1F2937] leading-snug group-hover:text-[#B91C1C] transition-colors line-clamp-2">
+            <h3 className="text-lg sm:text-xl font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B2545] transition-colors line-clamp-2">
               {property.title}
             </h3>
           </Link>
 
-          <p className="mt-3 text-xl sm:text-2xl font-bold text-[#B91C1C] tabular-nums">
+          <p className="mt-3 text-xl sm:text-2xl font-bold text-[#0B2545] tabular-nums">
             {formatCurrencyBRL(property.price, property.priceOnRequest)}
           </p>
         </div>
@@ -199,7 +199,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, isTestProp
           <div className="flex items-center gap-3">
             <Link
               to={`/imovel/${property.slug}`}
-              className="flex-1 text-center py-3 px-4 rounded-full bg-[#B91C1C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#991B1B] transition whitespace-nowrap"
+              className="flex-1 text-center py-3 px-4 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition whitespace-nowrap"
             >
               Ver detalhes
             </Link>

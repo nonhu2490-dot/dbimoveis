@@ -6,16 +6,21 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { LeadForm } from '../components/LeadForm';
 import { recordAnalyticsEvent } from '../services/dataService';
+import { TEST_DEMO_DEVELOPMENTS } from '../config/demoCatalog';
 import { buildWhatsappHref, formatCurrencyBRL, formatNumberBR } from '../utils/formatters';
 
 export const DevelopmentDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { config, developments, loading } = useAppContext();
 
-  const dev = useMemo(
-    () => developments.find((d) => d.slug === slug) || null,
-    [developments, slug]
-  );
+  const dev = useMemo(() => {
+    const found = developments.find((d) => d.slug === slug);
+    if (found) return found;
+    if (developments.length === 0) {
+      return TEST_DEMO_DEVELOPMENTS.find((d) => d.slug === slug) || null;
+    }
+    return null;
+  }, [developments, slug]);
 
   const sortedPhotos = useMemo(() => {
     if (!dev) return [];
@@ -56,7 +61,7 @@ export const DevelopmentDetailPage: React.FC = () => {
           <h1 className="text-3xl font-bold mb-3">Empreendimento indisponível</h1>
           <Link
             to="/"
-            className="inline-block px-7 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider"
+            className="inline-block px-7 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider"
           >
             Voltar ao início
           </Link>
@@ -69,13 +74,13 @@ export const DevelopmentDetailPage: React.FC = () => {
   const whatsappHref = buildWhatsappHref(config.whatsappUrl);
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937]">
+    <div className="min-h-screen bg-white text-[#0F172A]">
       <Header />
       <main className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-28 pb-20">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#B91C1C]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#0B2545]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar</span>
@@ -85,7 +90,7 @@ export const DevelopmentDetailPage: React.FC = () => {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Receber book completo</span>
@@ -122,7 +127,7 @@ export const DevelopmentDetailPage: React.FC = () => {
                         type="button"
                         onClick={() => setActivePhotoIdx(idx)}
                         className={`shrink-0 w-24 h-16 rounded-2xl overflow-hidden border-2 cursor-pointer ${
-                          idx === activePhotoIdx ? 'border-[#B91C1C]' : 'border-transparent'
+                          idx === activePhotoIdx ? 'border-[#0B2545]' : 'border-transparent'
                         }`}
                       >
                         <img
@@ -140,7 +145,7 @@ export const DevelopmentDetailPage: React.FC = () => {
 
             {dev.description && (
               <div className="rounded-3xl bg-[#F7F8FA] border border-gray-200 p-8">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
                   Sobre o Empreendimento
                 </p>
                 <div className="text-base text-gray-700 leading-relaxed whitespace-pre-line">
@@ -151,7 +156,7 @@ export const DevelopmentDetailPage: React.FC = () => {
 
             {dev.typologies && dev.typologies.length > 0 && (
               <div className="rounded-3xl bg-white border border-gray-200 p-7 overflow-x-auto">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-4">
                   Tipologias Disponíveis
                 </p>
                 <table className="w-full text-left text-sm">
@@ -173,7 +178,7 @@ export const DevelopmentDetailPage: React.FC = () => {
                         <td className="py-3.5 pr-4 text-gray-600">
                           {formatNumberBR(typ.area)} m²
                         </td>
-                        <td className="py-3.5 font-bold text-[#B91C1C]">
+                        <td className="py-3.5 font-bold text-[#0B2545]">
                           {formatCurrencyBRL(typ.startingPrice)}
                         </td>
                       </tr>
@@ -185,7 +190,7 @@ export const DevelopmentDetailPage: React.FC = () => {
 
             {dev.floorplans && dev.floorplans.length > 0 && (
               <div className="rounded-3xl bg-white border border-gray-200 p-7 space-y-2.5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
                   Plantas
                 </p>
                 {dev.floorplans.map((fp) => (
@@ -197,10 +202,10 @@ export const DevelopmentDetailPage: React.FC = () => {
                     className="flex items-center justify-between p-4 rounded-2xl bg-[#F7F8FA] text-sm font-semibold"
                   >
                     <span className="flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#B91C1C]" />
+                      <FileText className="w-4 h-4 text-[#0B2545]" />
                       {fp.title}
                     </span>
-                    <span className="text-xs text-[#B91C1C]">Abrir</span>
+                    <span className="text-xs text-[#0B2545]">Abrir</span>
                   </a>
                 ))}
               </div>
@@ -212,11 +217,11 @@ export const DevelopmentDetailPage: React.FC = () => {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500 mb-2">
                 {[dev.neighborhood, dev.city].filter(Boolean).join(' · ')}
               </p>
-              <h1 className="text-3xl font-bold text-[#1F2937] mb-3">{dev.name}</h1>
+              <h1 className="text-3xl font-bold text-[#0F172A] mb-3">{dev.name}</h1>
               {dev.developer && (
                 <p className="text-sm text-gray-600 mb-4">Incorporação: {dev.developer}</p>
               )}
-              <p className="text-2xl font-extrabold text-[#B91C1C] tabular-nums mb-4">
+              <p className="text-2xl font-extrabold text-[#0B2545] tabular-nums mb-4">
                 {dev.startingPrice
                   ? `A partir de ${formatCurrencyBRL(dev.startingPrice)}`
                   : 'Sob consulta'}
@@ -241,8 +246,8 @@ export const DevelopmentDetailPage: React.FC = () => {
             <LeadForm
               propertyId={dev.id}
               propertyTitle={dev.name}
-              defaultGoal="Conhecer empreendimento / fazenda"
-              defaultMessage={`Olá Denize, gostaria de receber informações e plantas do empreendimento "${dev.name}".`}
+              defaultGoal="Conhecer lançamento / empreendimento"
+              defaultMessage={`Olá ${config.brokerName}, gostaria de receber informações e simulação do empreendimento "${dev.name}".`}
               originPage={`/empreendimento/${dev.slug}`}
             />
           </div>

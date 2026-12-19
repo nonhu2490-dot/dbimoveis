@@ -11,7 +11,7 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import { TEST_DEMO_PROPERTY } from '../config/demoCatalog';
+import { TEST_DEMO_PROPERTIES } from '../config/demoCatalog';
 import { useAppContext } from '../context/AppContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -38,13 +38,13 @@ export const PropertyDetailPage: React.FC = () => {
   const { config, properties, loading } = useAppContext();
 
   const isTestProperty =
-    properties.length === 0 && slug === TEST_DEMO_PROPERTY.slug;
+    properties.length === 0 && TEST_DEMO_PROPERTIES.some((p) => p.slug === slug);
 
   const property = useMemo(() => {
     const found = properties.find((p) => p.slug === slug);
     if (found) return found;
-    if (properties.length === 0 && slug === TEST_DEMO_PROPERTY.slug) {
-      return TEST_DEMO_PROPERTY;
+    if (properties.length === 0) {
+      return TEST_DEMO_PROPERTIES.find((p) => p.slug === slug) || null;
     }
     return null;
   }, [properties, slug]);
@@ -114,10 +114,10 @@ export const PropertyDetailPage: React.FC = () => {
       <div className="min-h-screen bg-white flex flex-col">
         <Header />
         <main className="flex-1 max-w-xl mx-auto px-4 pt-36 pb-24 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
             Portfólio
           </p>
-          <h1 className="text-3xl font-bold text-[#1F2937] mb-3">
+          <h1 className="text-3xl font-bold text-[#0F172A] mb-3">
             Imóvel indisponível ou não encontrado
           </h1>
           <p className="text-sm text-gray-600 mb-8">
@@ -126,7 +126,7 @@ export const PropertyDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="px-7 py-3.5 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#991B1B] transition cursor-pointer"
+            className="px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition cursor-pointer"
           >
             Voltar ao portfólio
           </button>
@@ -139,7 +139,7 @@ export const PropertyDetailPage: React.FC = () => {
   const rural = isRuralCategory(property.category);
   const currentPhotoIdx = typeof activeMedia === 'number' ? activeMedia : 0;
   const currentPhoto = sortedPhotos[currentPhotoIdx];
-  const whatsappMessage = `Olá Denize, tenho interesse no imóvel: ${property.title} (Cód. ${property.code}).`;
+  const whatsappMessage = `Olá ${config.brokerName}, tenho interesse no imóvel: ${property.title} (Cód. ${property.code}).`;
   const whatsappHref = buildWhatsappHref(config.whatsappUrl, whatsappMessage);
   const hasVirtualTourMaterial =
     sortedPhotos.length > 0 || Boolean(property.tour360Url) || Boolean(property.model3dUrl);
@@ -201,7 +201,7 @@ export const PropertyDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937] pb-20 lg:pb-0">
+    <div className="min-h-screen bg-white text-[#0F172A] pb-20 lg:pb-0">
       <Header />
 
       <main className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-28 pb-20">
@@ -209,7 +209,7 @@ export const PropertyDetailPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#B91C1C] hover:text-[#B91C1C] transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar ao portfólio</span>
@@ -220,7 +220,7 @@ export const PropertyDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setTourOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#1F2937] hover:border-[#B91C1C] hover:text-[#B91C1C] transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>Fazer visita virtual</span>
@@ -230,7 +230,7 @@ export const PropertyDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#B91C1C] hover:text-[#B91C1C] transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>{shareFeedback || 'Compartilhar'}</span>
@@ -249,7 +249,7 @@ export const PropertyDetailPage: React.FC = () => {
                     targetType: 'imovel_detail',
                   })
                 }
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#991B1B] transition"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp Direto</span>
@@ -260,13 +260,13 @@ export const PropertyDetailPage: React.FC = () => {
 
         {/* Aviso quando em modo demonstração */}
         {isTestProperty && (
-          <div className="mb-6 rounded-2xl bg-[#FAF6EE] border border-[#E7DEC8] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#1F2937]">
+          <div className="mb-6 rounded-2xl bg-[#FAF8F3] border border-[#E7DFCE] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0F172A]">
             <span>
               <strong>Imóvel Modelo para Teste:</strong> este registro de demonstração desaparece automaticamente assim que o primeiro imóvel real for publicado no painel.
             </span>
             <Link
               to="/admin"
-              className="font-bold uppercase tracking-wider text-[#B91C1C] hover:underline shrink-0"
+              className="font-bold uppercase tracking-wider text-[#0B2545] hover:underline shrink-0"
             >
               Cadastrar imóvel real →
             </Link>
@@ -323,7 +323,7 @@ export const PropertyDetailPage: React.FC = () => {
                               (currentPhotoIdx - 1 + sortedPhotos.length) % sortedPhotos.length
                             )
                           }
-                          className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B91C1C] cursor-pointer"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] cursor-pointer"
                           aria-label="Foto anterior"
                         >
                           <ChevronLeft className="w-5 h-5" />
@@ -333,7 +333,7 @@ export const PropertyDetailPage: React.FC = () => {
                           onClick={() =>
                             setActiveMedia((currentPhotoIdx + 1) % sortedPhotos.length)
                           }
-                          className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B91C1C] cursor-pointer"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] cursor-pointer"
                           aria-label="Próxima foto"
                         >
                           <ChevronRight className="w-5 h-5" />
@@ -341,7 +341,7 @@ export const PropertyDetailPage: React.FC = () => {
                       </>
                     )}
 
-                    <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-xs text-xs font-semibold text-[#1F2937] border border-gray-200 tabular-nums">
+                    <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-xs text-xs font-semibold text-[#0F172A] border border-gray-200 tabular-nums">
                       {currentPhotoIdx + 1} / {sortedPhotos.length}
                     </div>
 
@@ -351,7 +351,7 @@ export const PropertyDetailPage: React.FC = () => {
                         setLightboxIdx(currentPhotoIdx);
                         setLightboxOpen(true);
                       }}
-                      className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-gray-200 text-xs font-semibold text-[#1F2937] hover:border-[#B91C1C] cursor-pointer"
+                      className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-gray-200 text-xs font-semibold text-[#0F172A] hover:border-[#0B2545] cursor-pointer"
                     >
                       <Expand className="w-3.5 h-3.5" />
                       <span>Ampliar</span>
@@ -373,7 +373,7 @@ export const PropertyDetailPage: React.FC = () => {
                       onClick={() => setActiveMedia('video')}
                       className={`shrink-0 w-24 h-16 rounded-2xl border-2 bg-[#F7F8FA] flex flex-col items-center justify-center text-[11px] font-bold uppercase tracking-wider cursor-pointer ${
                         activeMedia === 'video'
-                          ? 'border-[#B91C1C] text-[#B91C1C]'
+                          ? 'border-[#0B2545] text-[#0B2545]'
                           : 'border-gray-200 text-gray-600'
                       }`}
                     >
@@ -391,7 +391,7 @@ export const PropertyDetailPage: React.FC = () => {
                       type="button"
                       onClick={() => setActiveMedia(idx)}
                       className={`shrink-0 w-24 h-16 rounded-2xl overflow-hidden border-2 transition cursor-pointer ${
-                        activeMedia === idx ? 'border-[#B91C1C]' : 'border-transparent'
+                        activeMedia === idx ? 'border-[#0B2545]' : 'border-transparent'
                       }`}
                     >
                       <img
@@ -409,7 +409,7 @@ export const PropertyDetailPage: React.FC = () => {
             {/* Descrição exatamente como salva */}
             {property.description && (
               <div className="rounded-3xl bg-[#F7F8FA] border border-gray-200 p-7 sm:p-8">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
                   Descrição
                 </p>
                 <div className="text-sm sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">
@@ -421,7 +421,7 @@ export const PropertyDetailPage: React.FC = () => {
             {/* Diferenciais */}
             {property.features && property.features.length > 0 && (
               <div className="rounded-3xl bg-white border border-gray-200 p-7 sm:p-8">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-4">
                   Diferenciais
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700">
@@ -430,7 +430,7 @@ export const PropertyDetailPage: React.FC = () => {
                       key={i}
                       className="py-2 border-b border-gray-100 flex items-center gap-2"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0B2545]" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -441,7 +441,7 @@ export const PropertyDetailPage: React.FC = () => {
             {/* Plantas / Documentos públicos */}
             {property.floorplans && property.floorplans.length > 0 && (
               <div className="rounded-3xl bg-white border border-gray-200 p-7 sm:p-8">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-4">
                   Plantas e Documentos
                 </p>
                 <div className="space-y-2.5">
@@ -451,13 +451,13 @@ export const PropertyDetailPage: React.FC = () => {
                       href={fp.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-4 rounded-2xl bg-[#F7F8FA] hover:bg-gray-100 transition text-sm font-semibold text-[#1F2937]"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-[#F7F8FA] hover:bg-gray-100 transition text-sm font-semibold text-[#0F172A]"
                     >
                       <span className="flex items-center gap-2.5">
-                        <FileText className="w-4 h-4 text-[#B91C1C]" />
+                        <FileText className="w-4 h-4 text-[#0B2545]" />
                         {fp.title}
                       </span>
-                      <span className="text-xs text-[#B91C1C] uppercase tracking-wider">
+                      <span className="text-xs text-[#0B2545] uppercase tracking-wider">
                         Abrir
                       </span>
                     </a>
@@ -469,7 +469,7 @@ export const PropertyDetailPage: React.FC = () => {
             {/* Endereço somente quando autorizado */}
             {property.showAddressPublic && property.address && (
               <div className="rounded-3xl bg-[#F7F8FA] border border-gray-200 p-7">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
                   Localização Autorizada
                 </p>
                 <p className="text-sm text-gray-700 mb-4">{property.address}</p>
@@ -479,7 +479,7 @@ export const PropertyDetailPage: React.FC = () => {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#1F2937] hover:border-[#B91C1C]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545]"
                 >
                   Ver no mapa
                 </a>
@@ -493,10 +493,10 @@ export const PropertyDetailPage: React.FC = () => {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500 mb-2">
                 {[property.neighborhood, property.city].filter(Boolean).join(' · ')}
               </p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#1F2937] leading-tight mb-4">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] leading-tight mb-4">
                 {property.title}
               </h1>
-              <p className="text-3xl font-extrabold text-[#B91C1C] tabular-nums mb-6">
+              <p className="text-3xl font-extrabold text-[#0B2545] tabular-nums mb-6">
                 {formatCurrencyBRL(property.price, property.priceOnRequest)}
               </p>
 
@@ -506,7 +506,7 @@ export const PropertyDetailPage: React.FC = () => {
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
                       {item.label}
                     </p>
-                    <p className="text-sm font-semibold text-[#1F2937] mt-0.5 break-words">
+                    <p className="text-sm font-semibold text-[#0F172A] mt-0.5 break-words">
                       {item.value}
                     </p>
                   </div>
@@ -519,7 +519,7 @@ export const PropertyDetailPage: React.FC = () => {
               propertyTitle={property.title}
               propertyCode={property.code}
               defaultGoal="Agendar visita"
-              defaultMessage={`Olá Denize, gostaria de agendar uma visita para o imóvel "${property.title}" (Cód. ${property.code}).`}
+              defaultMessage={`Olá ${config.brokerName}, gostaria de mais informações e simulação para "${property.title}" (Cód. ${property.code}).`}
               originPage={`/imovel/${property.slug}`}
             />
           </div>
@@ -528,10 +528,10 @@ export const PropertyDetailPage: React.FC = () => {
         {/* Imóveis semelhantes reais */}
         {similarProperties.length > 0 && (
           <section className="mt-20 pt-14 border-t border-gray-200">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
               Imóveis Relacionados
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#1F2937] mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-8">
               Outras oportunidades semelhantes
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -561,7 +561,7 @@ export const PropertyDetailPage: React.FC = () => {
           onClick={() => {
             document.querySelector('form')?.scrollIntoView({ behavior: 'smooth' });
           }}
-          className="flex-1 py-3 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+          className="flex-1 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           Agendar visita
         </button>
@@ -581,7 +581,7 @@ export const PropertyDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#1F2937] hover:border-[#B91C1C] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] cursor-pointer"
             >
               <X className="w-4 h-4" />
               <span>Fechar</span>
@@ -624,7 +624,7 @@ export const PropertyDetailPage: React.FC = () => {
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
                 className={`w-16 h-12 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer ${
-                  idx === lightboxIdx ? 'border-[#B91C1C]' : 'border-transparent'
+                  idx === lightboxIdx ? 'border-[#0B2545]' : 'border-transparent'
                 }`}
               >
                 <img

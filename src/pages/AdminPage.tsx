@@ -169,11 +169,11 @@ export const AdminPage: React.FC = () => {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] text-[#1F2937] flex flex-col justify-between p-6">
+      <div className="min-h-screen bg-[#F7F8FA] text-[#0F172A] flex flex-col justify-between p-6">
         <div className="max-w-[1280px] w-full mx-auto">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-[#B91C1C]"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-600 hover:text-[#0B2545]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar ao site público</span>
@@ -191,19 +191,19 @@ export const AdminPage: React.FC = () => {
               />
             ) : (
               <div className="w-16 h-16 rounded-2xl border border-gray-200 bg-[#F7F8FA] flex items-center justify-center mx-auto mb-5">
-                <span className="font-editorial text-2xl font-bold text-[#B91C1C]">DB</span>
+                <span className="font-editorial text-2xl font-bold text-[#0B2545]">MV</span>
               </div>
             )}
 
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B91C1C] mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
               Área Administrativa
             </p>
-            <h1 className="text-2xl font-extrabold text-[#1F2937] mb-2">
+            <h1 className="text-2xl font-extrabold text-[#0F172A] mb-2">
               {config.brandName}
             </h1>
             <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mb-6">
-              Gerenciamento completo do catálogo de imóveis e fazendas, marca d’água automática,
-              landing pages e leads.
+              Gerenciamento completo do catálogo de imóveis e lançamentos em Campina Grande, marca
+              d’água automática, landing pages e leads.
             </p>
           </div>
 
@@ -222,7 +222,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={signOutAdmin}
-                className="w-full py-3.5 px-6 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#1F2937] hover:border-[#B91C1C] cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] cursor-pointer"
               >
                 Trocar conta ou entrar com e-mail e senha
               </button>
@@ -246,7 +246,7 @@ export const AdminPage: React.FC = () => {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="admin@x.com"
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-200 bg-[#F7F8FA] text-sm text-[#1F2937] focus:bg-white focus:border-[#B91C1C] focus:outline-none transition"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-gray-200 bg-[#F7F8FA] text-sm text-[#0F172A] focus:bg-white focus:border-[#0B2545] focus:outline-none transition"
                   />
                 </div>
               </div>
@@ -268,13 +268,13 @@ export const AdminPage: React.FC = () => {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Digite sua senha"
-                    className="w-full pl-11 pr-11 py-3 rounded-2xl border border-gray-200 bg-[#F7F8FA] text-sm text-[#1F2937] focus:bg-white focus:border-[#B91C1C] focus:outline-none transition"
+                    className="w-full pl-11 pr-11 py-3 rounded-2xl border border-gray-200 bg-[#F7F8FA] text-sm text-[#0F172A] focus:bg-white focus:border-[#0B2545] focus:outline-none transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#1F2937] p-1 cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#0F172A] p-1 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -284,7 +284,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submittingLogin}
-                className="w-full py-3.5 px-6 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#991B1B] disabled:opacity-60 transition shadow-sm cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] disabled:opacity-60 transition shadow-sm cursor-pointer"
               >
                 {submittingLogin ? 'Entrando...' : 'Entrar no Painel'}
               </button>
@@ -306,7 +306,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="w-full py-3 px-6 rounded-full border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#1F2937] hover:border-[#B91C1C] hover:text-[#B91C1C] transition cursor-pointer"
+                className="w-full py-3 px-6 rounded-full border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
               >
                 Entrar com Google
               </button>
@@ -335,7 +335,7 @@ export const AdminPage: React.FC = () => {
 
   const tabs: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
     { id: 'dashboard', label: 'Visão Geral', icon: <ShieldCheck className="w-4 h-4" /> },
-    { id: 'properties', label: 'Imóveis & Fazendas', icon: <Home className="w-4 h-4" /> },
+    { id: 'properties', label: 'Imóveis & Aptos', icon: <Home className="w-4 h-4" /> },
     { id: 'developments', label: 'Empreendimentos', icon: <Building2 className="w-4 h-4" /> },
     { id: 'landings', label: 'Landing Pages', icon: <LayoutTemplate className="w-4 h-4" /> },
     { id: 'leads', label: `Leads (${newLeadsCount})`, icon: <Users className="w-4 h-4" /> },
@@ -345,7 +345,7 @@ export const AdminPage: React.FC = () => {
   const activeAccountLabel = sessionEmail || user?.email || 'admin@x.com';
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#1F2937]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#0F172A]">
       {/* Header do Painel */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -358,7 +358,7 @@ export const AdminPage: React.FC = () => {
                 className="h-9 w-auto object-contain shrink-0"
               />
             ) : (
-              <span className="w-8 h-8 rounded-xl bg-[#F7F8FA] border border-gray-200 flex items-center justify-center text-xs font-bold text-[#B91C1C]">
+              <span className="w-8 h-8 rounded-xl bg-[#F7F8FA] border border-gray-200 flex items-center justify-center text-xs font-bold text-[#0B2545]">
                 DB
               </span>
             )}
@@ -373,14 +373,14 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="px-4 py-2 rounded-full bg-[#FAF6EE] border border-[#E7DEC8] text-xs font-bold text-[#1F2937] hover:border-[#B91C1C] cursor-pointer"
+                className="px-4 py-2 rounded-full bg-[#FAF8F3] border border-[#E7DFCE] text-xs font-bold text-[#0F172A] hover:border-[#0B2545] cursor-pointer"
               >
                 Conectar Firestore
               </button>
             )}
             <Link
               to="/"
-              className="px-4 py-2 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:border-[#B91C1C]"
+              className="px-4 py-2 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:border-[#0B2545]"
             >
               Ver site público
             </Link>
@@ -404,8 +404,8 @@ export const AdminPage: React.FC = () => {
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                 tab === t.id
-                  ? 'bg-[#B91C1C] text-white'
-                  : 'bg-[#F7F8FA] text-gray-600 hover:text-[#1F2937]'
+                  ? 'bg-[#0B2545] text-white'
+                  : 'bg-[#F7F8FA] text-gray-600 hover:text-[#0F172A]'
               }`}
             >
               {t.icon}
@@ -423,19 +423,21 @@ export const AdminPage: React.FC = () => {
         {tab === 'dashboard' && (
           <div className="space-y-6">
             {publishedCount === 0 && (
-              <div className="rounded-3xl bg-[#FAF6EE] border border-[#E7DEC8] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-3xl bg-[#FAF8F3] border border-[#E7DFCE] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C] mb-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#0B2545] mb-1">
                     Vitrine de Demonstração Ativa
                   </p>
                   <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                    O site está exibindo <strong>1 imóvel completo para teste</strong> e fotos do nicho em Franca/SP no Hero. Ao cadastrar e publicar seu primeiro imóvel real, ambos são removidos automaticamente e o Hero passa a exibir as fotos dos imóveis cadastrados.
+                    O site está exibindo os <strong>4 empreendimentos/ofertas iniciais</strong> de
+                    Campina Grande/PB extraídos do Instagram oficial. Ao cadastrar e publicar seus
+                    imóveis no painel, eles substituem automaticamente o catálogo inicial.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setTab('properties')}
-                  className="shrink-0 px-5 py-2.5 rounded-full bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#991B1B] transition cursor-pointer"
+                  className="shrink-0 px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition cursor-pointer"
                 >
                   Cadastrar 1º Imóvel
                 </button>
@@ -448,7 +450,7 @@ export const AdminPage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Imóveis Publicados
                 </p>
-                <p className="text-3xl font-extrabold text-[#1F2937] mt-2 tabular-nums">
+                <p className="text-3xl font-extrabold text-[#0F172A] mt-2 tabular-nums">
                   {publishedCount}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
@@ -459,7 +461,7 @@ export const AdminPage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Empreendimentos
                 </p>
-                <p className="text-3xl font-extrabold text-[#1F2937] mt-2 tabular-nums">
+                <p className="text-3xl font-extrabold text-[#0F172A] mt-2 tabular-nums">
                   {adminDevelopments.length}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
@@ -470,7 +472,7 @@ export const AdminPage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Leads Recebidos
                 </p>
-                <p className="text-3xl font-extrabold text-[#B91C1C] mt-2 tabular-nums">
+                <p className="text-3xl font-extrabold text-[#0B2545] mt-2 tabular-nums">
                   {adminLeads.length}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">{newLeadsCount} novo(s)</p>
@@ -479,7 +481,7 @@ export const AdminPage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                   Métricas Coletadas
                 </p>
-                <p className="text-3xl font-extrabold text-[#1F2937] mt-2 tabular-nums">
+                <p className="text-3xl font-extrabold text-[#0F172A] mt-2 tabular-nums">
                   {analytics.length > 0 ? pageViews : '—'}
                 </p>
                 <p className="text-xs text-gray-500 mt-1">

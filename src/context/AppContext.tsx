@@ -190,10 +190,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password }),
         });
-        const data = await resp.json().catch(() => ({}));
+        const data = await resp.json().catch(() => null);
 
-        if (!resp.ok || !data.ok || !data.token) {
-          const msg = data.error || 'E-mail ou senha inválidos.';
+        if (!resp.ok || !data?.ok || !data?.token) {
+          let msg = data?.error;
+          if (!msg) {
+            if (resp.status === 404) {
+              msg = 'Rota de autenticação (/api/admin-login) não encontrada no servidor.';
+            } else if (resp.status >= 500) {
+              msg = `Erro interno no servidor ao autenticar (HTTP ${resp.status}).`;
+            } else {
+              msg = 'E-mail ou senha inválidos.';
+            }
+          }
           setAuthError(msg);
           return { ok: false, error: msg };
         }
@@ -202,7 +211,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setPasswordSessionEmail(data.email || email.trim().toLowerCase());
         setAuthError(null);
 
-        if (!auth.currentUser) {
+        if (!auth.currentUser && email.trim().toLowerCase() !== 'admin@x.com') {
           signInWithEmailAndPassword(auth, email.trim(), password).catch(() => undefined);
         }
 
