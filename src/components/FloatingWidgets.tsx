@@ -12,9 +12,9 @@ interface ChatMessage {
   text: string;
 }
 
-const ASSISTANT_NAME = 'Atendimento MV';
-const ASSISTANT_ROLE = 'Márcio Venâncio · Corretor';
-const ASSISTANT_AVATAR_URL = '/src/assets/images/broker_marcio_avatar.jpg';
+const ASSISTANT_NAME = 'Atendimento 24h';
+const ASSISTANT_ROLE = 'Luciana Moreno · Estrategista de Ciclo';
+const ASSISTANT_AVATAR_URL = '/src/assets/images/broker_luciana_avatar.jpg';
 
 export const FloatingWidgets: React.FC = () => {
   const { config, properties, developments } = useAppContext();
@@ -23,7 +23,7 @@ export const FloatingWidgets: React.FC = () => {
     {
       id: 'welcome',
       sender: 'assistant',
-      text: `Olá! Sou ${config.brokerName} (${config.creci}). Posso mostrar os lançamentos em ${config.cityRegion}, simular financiamento com entrada zero* ou enviar informações diretas no WhatsApp.`,
+      text: `Olá, muito prazer! Sou ${config.brokerName} (${config.creci}), Estrategista de Ciclo Imobiliário na Costa Esmeralda. “${config.phrase1}”. Atendimento 24h — como posso ajudar?`,
     },
   ]);
   const location = useLocation();
@@ -35,12 +35,12 @@ export const FloatingWidgets: React.FC = () => {
         m.id === 'welcome'
           ? {
               ...m,
-              text: `Olá! Sou ${config.brokerName} (${config.creci}). Posso mostrar os lançamentos em ${config.cityRegion}, simular financiamento com entrada zero* ou enviar informações diretas no WhatsApp.`,
+              text: `Olá, muito prazer! Sou ${config.brokerName} (${config.creci}), Estrategista de Ciclo Imobiliário na Costa Esmeralda. “${config.phrase1}”. Atendimento 24h — como posso ajudar?`,
             }
           : m
       )
     );
-  }, [config.brokerName, config.cityRegion, config.creci]);
+  }, [config.brokerName, config.creci, config.phrase1]);
 
   if (location.pathname.startsWith('/admin')) {
     return null;
@@ -48,40 +48,40 @@ export const FloatingWidgets: React.FC = () => {
 
   const whatsappHref = buildWhatsappHref(
     config.whatsappUrl,
-    `Olá ${config.brokerName}, vim pelo site e gostaria de encontrar meu imóvel em ${config.cityRegion}.`
+    `Olá ${config.brokerName}, vim pelo site e gostaria de conversar sobre investimentos imobiliários em ${config.cityRegion}.`
   );
 
-  const handleQuickPrompt = (key: 'portfolio' | 'financing' | 'creci' | 'instagram') => {
+  const handleQuickPrompt = (key: 'portfolio' | 'cost' | 'creci' | 'instagram') => {
     let userText = '';
     let replyText = '';
 
     if (key === 'portfolio') {
-      userText = 'Ver apartamentos e lançamentos';
+      userText = 'Áreas e oportunidades';
       const list = properties.length > 0 ? properties : TEST_DEMO_PROPERTIES;
       const preview = list
-        .slice(0, 4)
+        .slice(0, 3)
         .map((p) => `• ${p.title} (${formatCurrencyBRL(p.price, p.priceOnRequest)})`)
         .join('\n');
-      replyText = `Confira as principais opções disponíveis em ${config.cityRegion}${
-        developments.length ? ` e ${developments.length} empreendimento(s)` : ''
+      replyText = `Atuação focada em ${config.cityRegion}${
+        developments.length ? ` (${developments.length} frentes estratégicas)` : ''
       }:\n${preview}`;
-    } else if (key === 'financing') {
-      userText = 'Entrada zero e financiamento?';
-      replyText = `Trabalhamos com simulação personalizada, renda a partir de R$ 2.000, possibilidade de entrada zero*, subsídio até R$ 55 mil* e parcelamento da entrada até a entrega (conforme análise de crédito). Chame no WhatsApp para simular!`;
+    } else if (key === 'cost') {
+      userText = 'Redução de custo de compra?';
+      replyText = `“Fundação é onde nasce a margem.” Como bacharel em Ciências Contábeis e especialista em custos e investimentos imobiliários, analiso o ciclo e o fluxo financeiro completo para reduzir seu custo total de compra com lógica e clareza.`;
     } else if (key === 'creci') {
       userText = 'CRECI e contato direto';
       const extras = [
-        config.publicPhone ? `WhatsApp/Tel: ${config.publicPhone}` : '',
+        config.publicPhone ? `WhatsApp/Tel (24h): ${config.publicPhone}` : '',
         config.publicEmail ? `E-mail: ${config.publicEmail}` : '',
       ]
         .filter(Boolean)
-        .join(' · ');
-      replyText = `${config.brokerName} · ${config.creci} · Parceiro @casaparaibananeg.imobiliarios · ${config.cityRegion}.${
-        extras ? ` ${extras}` : ''
+        .join('\n');
+      replyText = `${config.brokerName} · ${config.creci}\nEstrategista de Ciclo Imobiliário · Costa Esmeralda (Itapema, Porto Belo e Bombinhas — SC)${
+        extras ? `\n${extras}` : ''
       }`;
     } else {
       userText = 'Qual o Instagram oficial?';
-      replyText = `Acompanhe as novidades no Instagram ${config.instagramHandle} (${config.instagramUrl}).`;
+      replyText = `Acompanhe minhas análises e bastidores no Instagram ${config.instagramHandle} (${config.instagramUrl}).`;
     }
 
     setMessages((prev) => [
@@ -95,19 +95,19 @@ export const FloatingWidgets: React.FC = () => {
     <>
       {chatOpen && (
         <div className="fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-auto z-50 sm:w-96 rounded-3xl bg-white border border-gray-200 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] sm:max-h-[480px]">
-          <div className="px-5 py-4 bg-[#F7F8FA] border-b border-gray-200 flex items-center justify-between gap-3">
+          <div className="px-5 py-4 bg-[#F8F6F2] border-b border-gray-200 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <img
                 src={ASSISTANT_AVATAR_URL}
                 alt={config.brokerName}
                 decoding="async"
-                className="w-11 h-11 rounded-full object-cover object-top border border-[#C59B38]/60 shrink-0"
+                className="w-11 h-11 rounded-full object-cover object-top border border-[#D99316]/60 shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-sm font-extrabold text-[#0F172A] leading-tight">
+                <p className="text-sm font-extrabold text-[#1E242B] leading-tight">
                   {ASSISTANT_NAME}
                 </p>
-                <p className="text-[11px] font-semibold text-[#0B2545] truncate">
+                <p className="text-[11px] font-semibold text-[#B95636] truncate">
                   {ASSISTANT_ROLE}
                 </p>
               </div>
@@ -128,8 +128,8 @@ export const FloatingWidgets: React.FC = () => {
                 key={m.id}
                 className={`p-3 rounded-2xl whitespace-pre-line ${
                   m.sender === 'assistant'
-                    ? 'bg-[#F7F8FA] text-[#0F172A] mr-6'
-                    : 'bg-[#0B2545] text-white ml-6'
+                    ? 'bg-[#F8F6F2] text-[#1E242B] mr-6'
+                    : 'bg-[#B95636] text-white ml-6'
                 }`}
               >
                 {m.text}
@@ -142,28 +142,28 @@ export const FloatingWidgets: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleQuickPrompt('portfolio')}
-                className="px-2.5 py-2 rounded-xl bg-[#F7F8FA] hover:bg-gray-100 text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
+                className="px-2.5 py-2 rounded-xl bg-[#F8F6F2] hover:bg-[#EFE9DF] text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
               >
-                Ver lançamentos
+                Áreas de atuação
               </button>
               <button
                 type="button"
-                onClick={() => handleQuickPrompt('financing')}
-                className="px-2.5 py-2 rounded-xl bg-[#F7F8FA] hover:bg-gray-100 text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
+                onClick={() => handleQuickPrompt('cost')}
+                className="px-2.5 py-2 rounded-xl bg-[#F8F6F2] hover:bg-[#EFE9DF] text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
               >
-                Entrada zero e crédito
+                Redução de custo
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickPrompt('creci')}
-                className="px-2.5 py-2 rounded-xl bg-[#F7F8FA] hover:bg-gray-100 text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
+                className="px-2.5 py-2 rounded-xl bg-[#F8F6F2] hover:bg-[#EFE9DF] text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
               >
                 CRECI e contato
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickPrompt('instagram')}
-                className="px-2.5 py-2 rounded-xl bg-[#F7F8FA] hover:bg-gray-100 text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
+                className="px-2.5 py-2 rounded-xl bg-[#F8F6F2] hover:bg-[#EFE9DF] text-[11px] font-semibold text-gray-700 text-left cursor-pointer"
               >
                 Instagram oficial
               </button>
@@ -189,7 +189,7 @@ export const FloatingWidgets: React.FC = () => {
                     document.getElementById('atendimento')?.scrollIntoView({ behavior: 'smooth' });
                   }, 120);
                 }}
-                className="inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-full border border-gray-200 text-[11px] font-semibold text-gray-700 hover:border-[#0B2545] cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-full border border-gray-200 text-[11px] font-semibold text-gray-700 hover:border-[#B95636] cursor-pointer"
               >
                 <span>Formulário</span>
                 <ArrowRight className="w-3 h-3" />
@@ -204,21 +204,21 @@ export const FloatingWidgets: React.FC = () => {
           <button
             type="button"
             onClick={() => setChatOpen(true)}
-            className="group inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full bg-white/95 border border-gray-200 shadow-[0_12px_32px_rgba(11,37,69,0.14)] hover:border-[#C59B38] transition cursor-pointer"
+            className="group inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full bg-white/95 border border-gray-200 shadow-[0_12px_32px_rgba(185,86,54,0.14)] hover:border-[#D99316] transition cursor-pointer"
           >
             <img
               src={ASSISTANT_AVATAR_URL}
               alt={config.brokerName}
               loading="lazy"
               decoding="async"
-              className="w-10 h-10 rounded-full object-cover object-top border border-[#C59B38]/60 shrink-0"
+              className="w-10 h-10 rounded-full object-cover object-top border border-[#D99316]/60 shrink-0"
             />
             <div className="text-left leading-tight">
-              <span className="block text-xs font-extrabold text-[#0F172A] group-hover:text-[#0B2545] transition-colors">
+              <span className="block text-xs font-extrabold text-[#1E242B] group-hover:text-[#B95636] transition-colors">
                 {config.brokerName}
               </span>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500">
-                Fale comigo agora
+                Fale comigo
               </span>
             </div>
           </button>
@@ -232,7 +232,7 @@ export const FloatingWidgets: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram oficial"
-            className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg flex items-center justify-center text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition"
+            className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg flex items-center justify-center text-[#1E242B] hover:border-[#B95636] hover:text-[#B95636] transition"
           >
             <Instagram className="w-5 h-5" />
           </a>
@@ -268,9 +268,9 @@ export const FloatingWidgets: React.FC = () => {
             alt={config.brokerName}
             loading="lazy"
             decoding="async"
-            className="w-8 h-8 rounded-full object-cover object-top border border-[#C59B38]/60 shrink-0"
+            className="w-8 h-8 rounded-full object-cover object-top border border-[#D99316]/60 shrink-0"
           />
-          <span className="text-xs font-extrabold text-[#0F172A]">Atendimento</span>
+          <span className="text-xs font-extrabold text-[#1E242B]">Atendimento</span>
         </button>
 
         {config.whatsappConfirmed && config.whatsappUrl && (

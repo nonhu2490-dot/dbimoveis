@@ -125,10 +125,10 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
     >
       <div className="border-b border-gray-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0B2545]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B95636]">
             Visita Virtual Real
           </p>
-          <p className="text-sm font-bold text-[#0F172A] truncate">{title}</p>
+          <p className="text-sm font-bold text-[#1E242B] truncate">{title}</p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -138,8 +138,8 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
               onClick={() => setMode('fotos')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer ${
                 mode === 'fotos'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'bg-[#F7F8FA] text-gray-700'
+                  ? 'bg-[#B95636] text-white'
+                  : 'bg-[#F8F6F2] text-gray-700'
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5" />
@@ -152,8 +152,8 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
               onClick={() => setMode('360')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer ${
                 mode === '360'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'bg-[#F7F8FA] text-gray-700'
+                  ? 'bg-[#B95636] text-white'
+                  : 'bg-[#F8F6F2] text-gray-700'
               }`}
             >
               <Compass className="w-3.5 h-3.5" />
@@ -166,8 +166,8 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
               onClick={() => setMode('3d')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer ${
                 mode === '3d'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'bg-[#F7F8FA] text-gray-700'
+                  ? 'bg-[#B95636] text-white'
+                  : 'bg-[#F8F6F2] text-gray-700'
               }`}
             >
               <span>Modelo 3D</span>
@@ -176,7 +176,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-[#0B2545] cursor-pointer"
+            className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-[#B95636] cursor-pointer"
             aria-label="Fechar visita virtual"
           >
             <X className="w-4 h-4" />
@@ -184,7 +184,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
         </div>
       </div>
 
-      <div className="flex-1 relative overflow-hidden bg-[#F7F8FA] flex items-center justify-center p-4">
+      <div className="flex-1 relative overflow-hidden bg-[#F8F6F2] flex items-center justify-center p-4">
         {mode === '360' && tour360Url ? (
           <div className="w-full h-full max-w-6xl rounded-3xl overflow-hidden border border-gray-200 relative">
             <div ref={canvasHostRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
@@ -194,7 +194,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
           </div>
         ) : mode === '3d' && model3dUrl ? (
           <div className="max-w-lg rounded-3xl bg-white border border-gray-200 p-8 text-center">
-            <p className="text-sm font-semibold text-[#0F172A] mb-2">
+            <p className="text-sm font-semibold text-[#1E242B] mb-2">
               Arquivo de Modelo 3D disponível
             </p>
             <p className="text-xs text-gray-500 mb-4 break-all">{model3dUrl}</p>
@@ -202,7 +202,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
               href={model3dUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider"
+              className="inline-block px-5 py-2.5 rounded-full bg-[#B95636] text-white text-xs font-semibold uppercase tracking-wider"
             >
               Abrir modelo 3D
             </a>
@@ -217,7 +217,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
                 className="max-h-full max-w-full object-contain"
               />
               {currentPhoto.roomLabel && (
-                <span className="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-white/90 text-xs font-bold uppercase tracking-wider text-[#0F172A] border border-gray-200">
+                <span className="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-white/90 text-xs font-bold uppercase tracking-wider text-[#1E242B] border border-gray-200">
                   {currentPhoto.roomLabel}
                 </span>
               )}
@@ -228,7 +228,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
                     onClick={() =>
                       setIndex((prev) => (prev - 1 + photos.length) % photos.length)
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B95636] cursor-pointer"
                     aria-label="Ambiente anterior"
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -236,7 +236,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIndex((prev) => (prev + 1) % photos.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B95636] cursor-pointer"
                     aria-label="Próximo ambiente"
                   >
                     <ChevronRight className="w-5 h-5" />
@@ -252,7 +252,7 @@ export const VirtualTourModal: React.FC<VirtualTourModalProps> = ({
                   onClick={() => setIndex(idx)}
                   className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer ${
                     idx === index
-                      ? 'bg-[#0B2545] text-white border-[#0B2545]'
+                      ? 'bg-[#B95636] text-white border-[#B95636]'
                       : 'bg-white text-gray-600 border-gray-200'
                   }`}
                 >

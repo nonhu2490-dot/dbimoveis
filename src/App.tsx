@@ -25,7 +25,7 @@ const AdminPage = React.lazy(() =>
 const RouteFallback: React.FC = () => (
   <div className="min-h-screen bg-white flex items-center justify-center p-6">
     <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
-      <span className="w-2.5 h-2.5 rounded-full bg-[#0B2545] animate-pulse" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#B95636] animate-pulse" />
       <span>Carregando...</span>
     </div>
   </div>

@@ -45,7 +45,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   return (
     <>
       {/* Camada fotográfica em 100% do fundo do Hero com efeito Ken Burns + Crossfade + Wipe */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#F7F8FA]">
+      <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#F8F6F2]">
         {slides.map((slide, idx) => {
           const isActive = idx === safeIdx;
           const isPrev = idx === prevIdx && idx !== safeIdx;
@@ -80,15 +80,15 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
       <div className="hidden lg:flex absolute bottom-8 right-8 z-30 items-end gap-4">
         <div className="bg-white/92 backdrop-blur-md border border-gray-200/90 rounded-2xl px-4 py-3 shadow-[0_12px_32px_rgba(15,23,42,0.08)] max-w-xs">
           <div className="flex items-center justify-between gap-3 mb-1">
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0B2545]">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#B95636]">
               {isTestMode && <Sparkles className="w-3 h-3" />}
-              {activeSlide.tag || (isTestMode ? 'Campina Grande · PB' : 'Portfólio Atualizado')}
+              {activeSlide.tag || (isTestMode ? 'Porto Belo · Itapema · Bombinhas' : 'Portfólio Atualizado')}
             </span>
             <span className="font-mono-code text-[11px] font-semibold text-gray-500 tabular-nums">
               {String(safeIdx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
             </span>
           </div>
-          <p className="text-xs font-bold text-[#0F172A] line-clamp-1">
+          <p className="text-xs font-bold text-[#1E242B] line-clamp-1">
             {activeSlide.title}
           </p>
           <p className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
@@ -100,7 +100,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
             <div className="mt-2.5 h-[2px] w-full bg-gray-200 rounded-full overflow-hidden">
               <div
                 key={`progress-${safeIdx}`}
-                className="h-full bg-[#0B2545] animate-hero-progress"
+                className="h-full bg-[#B95636] animate-hero-progress"
                 style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
               />
             </div>
@@ -112,7 +112,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
             <button
               type="button"
               onClick={goPrev}
-              className="w-10 h-10 rounded-full bg-white/95 border border-gray-200 shadow-sm flex items-center justify-center text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/95 border border-gray-200 shadow-sm flex items-center justify-center text-gray-700 hover:border-[#B95636] hover:text-[#B95636] transition cursor-pointer"
               aria-label="Slide anterior"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -120,7 +120,7 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
             <button
               type="button"
               onClick={goNext}
-              className="w-10 h-10 rounded-full bg-white/95 border border-gray-200 shadow-sm flex items-center justify-center text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/95 border border-gray-200 shadow-sm flex items-center justify-center text-gray-700 hover:border-[#B95636] hover:text-[#B95636] transition cursor-pointer"
               aria-label="Próximo slide"
             >
               <ChevronRight className="w-4 h-4" />

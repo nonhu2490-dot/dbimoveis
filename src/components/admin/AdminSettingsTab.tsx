@@ -217,7 +217,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
 
       {/* Identidade e Contato */}
       <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-5">
-        <h2 className="text-lg font-bold">Identidade do Corretor & Contatos</h2>
+        <h2 className="text-lg font-bold">Identidade da Corretora & Contatos</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">
@@ -232,7 +232,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
           </div>
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">
-              Nome do corretor
+              Nome da corretora
             </label>
             <input
               type="text"
@@ -345,12 +345,12 @@ export const AdminSettingsTab: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Mídia do Corretor e Hero */}
+      {/* Mídia da Corretora e Hero */}
       <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-5">
-        <h2 className="text-lg font-bold">Foto do Corretor, Assinatura e Vídeo de Entrada</h2>
+        <h2 className="text-lg font-bold">Foto da Corretora, Assinatura e Vídeo de Entrada</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-[#F7F8FA] p-4 space-y-2">
-            <p className="text-xs font-bold">Foto do Corretor (Sobre)</p>
+          <div className="rounded-2xl bg-[#F8F6F2] p-4 space-y-2">
+            <p className="text-xs font-bold">Foto da Corretora (Sobre)</p>
             <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>Subir foto</span>
@@ -361,7 +361,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
                   if (!f) return;
-                  const res = await uploadDirectToBlob(f, 'identidade/corretor');
+                  const res = await uploadDirectToBlob(f, 'identidade/corretora');
                   setForm({ ...form, brokerPhotoUrl: res.url });
                 }}
               />
@@ -371,7 +371,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
             )}
           </div>
 
-          <div className="rounded-2xl bg-[#F7F8FA] p-4 space-y-2">
+          <div className="rounded-2xl bg-[#F8F6F2] p-4 space-y-2">
             <p className="text-xs font-bold">Assinatura transparente</p>
             <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
@@ -393,7 +393,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
             )}
           </div>
 
-          <div className="rounded-2xl bg-[#F7F8FA] p-4 space-y-2">
+          <div className="rounded-2xl bg-[#F8F6F2] p-4 space-y-2">
             <p className="text-xs font-bold">Vídeo Hero (Desktop 16:9)</p>
             <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
@@ -423,7 +423,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
             )}
           </div>
 
-          <div className="rounded-2xl bg-[#F7F8FA] p-4 space-y-2">
+          <div className="rounded-2xl bg-[#F8F6F2] p-4 space-y-2">
             <p className="text-xs font-bold">Vídeo Hero (Celular 9:16)</p>
             <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
@@ -459,12 +459,12 @@ export const AdminSettingsTab: React.FC<Props> = ({
       <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B2545]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#B95636]">
               Marca D’Água Automática
             </p>
             <h2 className="text-lg font-bold">Logo Transparente e Prévia Ao Vivo</h2>
           </div>
-          <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">
             <Upload className="w-4 h-4" />
             <span>Enviar Logo PNG / WebP</span>
             <input
@@ -546,7 +546,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
 
           {/* Controles da marca d'água */}
           <div className="lg:col-span-6 space-y-4">
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#0F172A] cursor-pointer">
+            <label className="flex items-center gap-2 text-sm font-semibold text-[#1E242B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.watermark.enabled}
@@ -601,7 +601,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                     watermark: { ...form.watermark, opacity: Number(e.target.value) },
                   })
                 }
-                className="w-full accent-[#0B2545]"
+                className="w-full accent-[#B95636]"
               />
             </div>
 
@@ -624,7 +624,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                     },
                   })
                 }
-                className="w-full accent-[#0B2545]"
+                className="w-full accent-[#B95636]"
               />
             </div>
 
@@ -647,7 +647,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                 type="button"
                 disabled={batchStatus.running}
                 onClick={handleBatchReapplyWatermark}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-[#F7F8FA] text-xs font-bold uppercase tracking-wider hover:border-[#0B2545] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-[#F8F6F2] text-xs font-bold uppercase tracking-wider hover:border-[#B95636] cursor-pointer"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${batchStatus.running ? 'animate-spin' : ''}`}
@@ -677,7 +677,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                 onClick={() => setForm({ ...form, theme: p.theme })}
                 className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
                   active
-                    ? 'border-[#0B2545] bg-[#0B2545]/5'
+                    ? 'border-[#B95636] bg-[#B95636]/5'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
@@ -695,7 +695,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                     style={{ backgroundColor: p.theme.accentColor }}
                   />
                 </div>
-                <p className="text-xs font-bold text-[#0F172A]">{p.label}</p>
+                <p className="text-xs font-bold text-[#1E242B]">{p.label}</p>
               </button>
             );
           })}
@@ -706,7 +706,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-3xl border border-gray-200 p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#0B2545]" />
+            <Shield className="w-4 h-4 text-[#B95636]" />
             <h3 className="font-bold text-base">Administradores Autorizados</h3>
           </div>
           <p className="text-xs text-gray-500">
@@ -718,7 +718,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                 type="email"
                 value={newAdminEmail}
                 onChange={(e) => setNewAdminEmail(e.target.value)}
-                placeholder="E-mail Google do corretor"
+                placeholder="E-mail Google da corretora"
                 className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-xs"
               />
               <input
@@ -737,7 +737,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                   setNewAdminName('');
                   await onReload();
                 }}
-                className="px-4 py-2 rounded-xl bg-[#0B2545] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#B95636] text-white text-xs font-bold cursor-pointer"
               >
                 Autorizar
               </button>
@@ -747,7 +747,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
             {admins.map((a) => (
               <div
                 key={a.email}
-                className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F7F8FA] text-xs"
+                className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8F6F2] text-xs"
               >
                 <span>
                   {a.email} {a.name ? `(${a.name})` : ''}
@@ -777,7 +777,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
               {backups.slice(0, 8).map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F7F8FA] text-xs"
+                  className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8F6F2] text-xs"
                 >
                   <span>
                     <strong>{b.scope}</strong> · {b.createdBy}
@@ -795,7 +795,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="inline-flex items-center gap-1 text-[#0B2545] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[#B95636] font-semibold cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>JSON</span>
@@ -811,7 +811,7 @@ export const AdminSettingsTab: React.FC<Props> = ({
         <button
           type="submit"
           disabled={saving}
-          className="px-8 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] cursor-pointer"
+          className="px-8 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] cursor-pointer"
         >
           {saving ? 'Salvando...' : 'Salvar todas as configurações'}
         </button>

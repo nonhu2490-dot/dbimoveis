@@ -50,17 +50,17 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    const promptText = `Você é um redator sênior de mercado imobiliário em Campina Grande (PB) para o corretor Márcio Venâncio (CRECI-PB 21051-F), parceiro da Casa Paraibana Negócios Imobiliários.
-Analise exclusivamente o que é VISÍVEL nas imagens e nos dados confirmados fornecidos pelo corretor abaixo.
-REGRA INEGOCIÁVEL: NUNCA invente metragem, quantidade de quartos, endereço, preço, benfeitoria rural ou equipamento que não esteja visível nas fotos ou declarado nos dados abaixo.
+    const promptText = `Você é um redator sênior de mercado imobiliário na Costa Esmeralda (Itapema, Porto Belo e Bombinhas — SC) para a corretora Luciana Moreno (CRECI-SC 64580F), Estrategista de Ciclo Imobiliário e consultora para investidores.
+Analise exclusivamente o que é VISÍVEL nas imagens e nos dados confirmados fornecidos pela corretora abaixo.
+REGRA INEGOCIÁVEL: NUNCA invente metragem, quantidade de quartos, endereço, preço ou equipamento que não esteja visível nas fotos ou declarado nos dados abaixo.
 Tom solicitado: ${tone}.
-Dados informados pelo corretor: ${JSON.stringify(context)}.
+Dados informados pela corretora: ${JSON.stringify(context)}.
 
 Retorne um JSON estruturado em português do Brasil com:
 - roomClassifications: lista de strings classificando o ambiente visível de cada foto na ordem
 - visibleFinishes: lista de acabamentos ou características realmente visíveis (máx 8)
 - suggestedTitle: título comercial elegante sem inventar medidas
-- suggestedDescription: descrição editorial em parágrafos (máx 3 parágrafos) para revisão do corretor
+- suggestedDescription: descrição editorial em parágrafos (máx 3 parágrafos) para revisão da corretora
 - seoDescription: meta description objetiva até 155 caracteres
 - whatsappCopy: texto curto de apresentação para WhatsApp`;
 

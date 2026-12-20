@@ -77,11 +77,11 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
 
     const isLegacyBrand =
       !data.brandName ||
-      /d\.?blank/i.test(data.brandName) ||
-      /denize/i.test(data.brokerName || '') ||
-      /312206/i.test(data.creci || '') ||
-      /denizeblank/i.test(data.instagramHandle || '') ||
-      /franca/i.test(data.cityRegion || '');
+      /d\.?blank|m[aá]rcio\s*ven[aâ]ncio/i.test(data.brandName) ||
+      /denize|m[aá]rcio/i.test(data.brokerName || '') ||
+      /312206|21051/i.test(data.creci || '') ||
+      /denizeblank|marciovenancio/i.test(data.instagramHandle || '') ||
+      /franca|campina grande/i.test(data.cityRegion || '');
 
     if (isLegacyBrand) {
       return INITIAL_SITE_CONFIG;
@@ -90,25 +90,28 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
     const legacyWhatsappUrls = new Set([
       'https://wa.me/message/6SWZEFSS64H5O1',
       'https://wa.me/5516981221986',
+      'https://wa.me/558396558962',
     ]);
     const resolvedWhatsappUrl =
       !data.whatsappUrl || legacyWhatsappUrls.has(data.whatsappUrl)
         ? INITIAL_SITE_CONFIG.whatsappUrl
         : data.whatsappUrl;
     const resolvedPublicPhone =
-      !data.publicPhone || data.publicPhone.includes('98122')
+      !data.publicPhone ||
+      data.publicPhone.includes('98122') ||
+      data.publicPhone.includes('9655')
         ? INITIAL_SITE_CONFIG.publicPhone
         : data.publicPhone;
     const resolvedBrokerPhoto =
-      !data.brokerPhotoUrl || /denize/i.test(data.brokerPhotoUrl)
+      !data.brokerPhotoUrl || /denize|marcio/i.test(data.brokerPhotoUrl)
         ? INITIAL_SITE_CONFIG.brokerPhotoUrl
         : data.brokerPhotoUrl;
     const resolvedLogo =
-      !data.logoUrl || /dblank/i.test(data.logoUrl)
+      !data.logoUrl || /dblank|logo_mv/i.test(data.logoUrl)
         ? INITIAL_SITE_CONFIG.logoUrl
         : data.logoUrl;
     const resolvedFavicon =
-      !data.faviconUrl || /dblank/i.test(data.faviconUrl)
+      !data.faviconUrl || /dblank|logo_mv/i.test(data.faviconUrl)
         ? INITIAL_SITE_CONFIG.faviconUrl
         : data.faviconUrl;
 

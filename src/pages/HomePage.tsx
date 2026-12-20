@@ -69,23 +69,23 @@ const DEFAULT_FILTERS: SearchFilters = {
 const ADVISORY_ITEMS = [
   {
     num: '01',
-    title: 'Compra e Venda',
-    text: 'Atendimento personalizado para encontrar apartamentos prontos, casas e opções na planta em Campina Grande — PB, com segurança do início ao fim.',
+    title: 'Análise de Custos & Fluxo',
+    text: 'Como bacharel em Ciências Contábeis, estruturei um método técnico para comparar tabelas, correções e taxas antes de qualquer decisão de compra.',
   },
   {
     num: '02',
-    title: 'Financiamento e Subsídio',
-    text: 'Simulação bancária descomplicada, orientação para renda a partir de R$ 2.000, subsídio de até R$ 55 mil* e possibilidade de entrada zero*.',
+    title: 'Redução de Custo de Compra',
+    text: 'Estratégia personalizada de entrada, reforços e negociação para reduzir o custo total de aquisição no litoral catarinense.',
   },
   {
     num: '03',
-    title: 'Regularização Documental',
-    text: 'Suporte completo na conferência de certidões, ITBI, cartório e documentação necessária para uma compra tranquila e sem surpresas.',
+    title: 'Decisões com Lógica e Clareza',
+    text: 'Apresentação transparente de cada oportunidade em Porto Belo, Itapema e Bombinhas (SC), sem pressão e com dados objetivos.',
   },
   {
     num: '04',
-    title: 'Assessoria Imobiliária',
-    text: 'Acompanhamento direto de Márcio Venâncio (CRECI-PB 21051-F), em parceria com a Casa Paraibana Negócios Imobiliários, até a entrega das chaves.',
+    title: 'Acompanhamento Humano',
+    text: 'Do primeiro estudo à escritura, tornando sua jornada de investimentos imobiliários tão emocionante quanto uma tarde ensolarada na praia.',
   },
 ];
 
@@ -235,7 +235,7 @@ export const HomePage: React.FC = () => {
   // Slides do Hero:
   // 1) Se houver galeria configurada manualmente no admin -> usa ela;
   // 2) Se houver imóveis cadastrados no Firestore -> recolhe as fotos reais dos imóveis;
-  // 3) Enquanto não houver imóveis cadastrados -> exibe os empreendimentos de Campina Grande/PB do perfil.
+  // 3) Enquanto não houver imóveis cadastrados -> exibe os destaques regionais de SC do perfil oficial.
   const heroSlides = useMemo<HeroSlideItem[]>(() => {
     if (config.heroGalleryUrls && config.heroGalleryUrls.length > 0) {
       return config.heroGalleryUrls.map((url, idx) => ({
@@ -434,7 +434,7 @@ export const HomePage: React.FC = () => {
     '';
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-white text-[#0F172A]">
+    <div ref={pageRef} className="min-h-screen bg-white text-[#1E242B]">
       {!splashDone && (
         <SplashPreloader config={config} onComplete={() => setSplashDone(true)} />
       )}
@@ -480,18 +480,18 @@ export const HomePage: React.FC = () => {
 
         <div className="relative z-30 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-16">
           <div className="gsap-hero-stagger inline-flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-white/85 border border-white/80 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#0B2545]">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/85 border border-white/80 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#B95636]">
               {config.brandName} · {config.creci} · {config.cityRegion}
             </span>
           </div>
 
-          <h1 className="gsap-hero-stagger text-[34px] sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-[#0F172A] leading-[1.05] max-w-3xl drop-shadow-[0_1px_12px_rgba(255,255,255,0.65)]">
+          <h1 className="gsap-hero-stagger text-[34px] sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-[#1E242B] leading-[1.05] max-w-3xl drop-shadow-[0_1px_12px_rgba(255,255,255,0.65)]">
             {config.brandName}
           </h1>
 
-          <p className="gsap-hero-stagger mt-4 text-base sm:text-xl text-[#0F172A] max-w-2xl leading-relaxed drop-shadow-[0_1px_10px_rgba(255,255,255,0.8)]">
+          <p className="gsap-hero-stagger mt-4 text-base sm:text-xl text-[#1E242B] max-w-2xl leading-relaxed drop-shadow-[0_1px_10px_rgba(255,255,255,0.8)]">
             {config.specialty} ·{' '}
-            <span className="font-bold text-[#0F172A]">{config.phrase1}</span>
+            <span className="font-bold text-[#1E242B]">{config.phrase1}</span>
           </p>
 
           <div className="gsap-hero-stagger mt-8 sm:mt-10">
@@ -506,9 +506,9 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="gsap-hero-stagger mt-10 pt-6 border-t border-gray-300/70 flex flex-wrap items-center justify-between gap-4">
-            <p className="inline-block px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-white/70 text-xs sm:text-sm font-medium text-[#0F172A]">
+            <p className="inline-block px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-white/70 text-xs sm:text-sm font-medium text-[#1E242B]">
               {config.brokerName} · {config.creci} ·{' '}
-              <span className="text-[#0B2545] font-semibold">{config.phrase2}</span>
+              <span className="text-[#B95636] font-semibold">{config.phrase2}</span>
             </p>
 
             {/* Controles compactos mobile/tablet quando houver mais de 1 foto */}
@@ -519,7 +519,7 @@ export const HomePage: React.FC = () => {
                   onClick={() =>
                     setHeroSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
                   }
-                  className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B95636] hover:text-[#B95636] transition cursor-pointer"
                   aria-label="Foto anterior"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -531,7 +531,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length)}
-                  className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-[#B95636] hover:text-[#B95636] transition cursor-pointer"
                   aria-label="Próxima foto"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -543,7 +543,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* FAIXA EDITORIAL CONTÍNUA (MARQUEE ARQUITETÔNICO CLARO) */}
-      <div className="marquee-wrapper overflow-hidden bg-[#F7F8FA] border-b border-gray-200/80 py-3.5 select-none">
+      <div className="marquee-wrapper overflow-hidden bg-[#F8F6F2] border-b border-gray-200/80 py-3.5 select-none">
         <div className="animate-marquee items-center">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8 pr-8 shrink-0">
@@ -552,7 +552,7 @@ export const HomePage: React.FC = () => {
                   <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-gray-600 whitespace-nowrap">
                     {text}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0B2545] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B95636] shrink-0" />
                 </React.Fragment>
               ))}
             </div>
@@ -570,7 +570,7 @@ export const HomePage: React.FC = () => {
                   to={`/imovel/${spotlightProperty.slug}`}
                   data-cursor="view"
                   data-cursor-label="Explorar destaque"
-                  className="gsap-curtain group relative block aspect-[16/10] rounded-3xl overflow-hidden bg-[#F7F8FA] border border-gray-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]"
+                  className="gsap-curtain group relative block aspect-[16/10] rounded-3xl overflow-hidden bg-[#F8F6F2] border border-gray-200 shadow-[0_24px_60px_rgba(15,23,42,0.08)]"
                 >
                   {spotlightCover ? (
                     <img
@@ -587,11 +587,11 @@ export const HomePage: React.FC = () => {
                     </div>
                   )}
                   <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                    <span className="px-3.5 py-1.5 rounded-full bg-[#0B2545] text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
+                    <span className="px-3.5 py-1.5 rounded-full bg-[#B95636] text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
                       Destaque Editorial
                     </span>
                     {isTestMode && (
-                      <span className="px-3.5 py-1.5 rounded-full bg-white/95 text-[#0F172A] border border-gray-200 text-[11px] font-bold uppercase tracking-wider">
+                      <span className="px-3.5 py-1.5 rounded-full bg-white/95 text-[#1E242B] border border-gray-200 text-[11px] font-bold uppercase tracking-wider">
                         Imóvel Modelo para Teste
                       </span>
                     )}
@@ -600,15 +600,15 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="gsap-reveal lg:col-span-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                   {[spotlightProperty.neighborhood, spotlightProperty.city]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-[1.12] mb-4">
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E242B] leading-[1.12] mb-4">
                   {spotlightProperty.title}
                 </h2>
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] tabular-nums mb-5">
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#B95636] tabular-nums mb-5">
                   {formatCurrencyBRL(
                     spotlightProperty.price,
                     spotlightProperty.priceOnRequest
@@ -626,17 +626,17 @@ export const HomePage: React.FC = () => {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                       {isRuralCategory(spotlightProperty.category) ? 'Extensão' : 'Área'}
                     </p>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5 flex items-center gap-1.5">
+                    <p className="text-sm sm:text-base font-bold text-[#1E242B] mt-0.5 flex items-center gap-1.5">
                       {isRuralCategory(spotlightProperty.category) ? (
                         <>
-                          <Trees className="w-3.5 h-3.5 text-[#0B2545]" />
+                          <Trees className="w-3.5 h-3.5 text-[#B95636]" />
                           {spotlightProperty.hectares
                             ? `${formatNumberBR(spotlightProperty.hectares, 1)} ha`
                             : '—'}
                         </>
                       ) : (
                         <>
-                          <Maximize2 className="w-3.5 h-3.5 text-[#0B2545]" />
+                          <Maximize2 className="w-3.5 h-3.5 text-[#B95636]" />
                           {spotlightProperty.builtArea || spotlightProperty.totalArea
                             ? `${formatNumberBR(
                                 spotlightProperty.builtArea || spotlightProperty.totalArea
@@ -650,8 +650,8 @@ export const HomePage: React.FC = () => {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                       Suítes / Dorm.
                     </p>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5 flex items-center gap-1.5">
-                      <BedDouble className="w-3.5 h-3.5 text-[#0B2545]" />
+                    <p className="text-sm sm:text-base font-bold text-[#1E242B] mt-0.5 flex items-center gap-1.5">
+                      <BedDouble className="w-3.5 h-3.5 text-[#B95636]" />
                       {spotlightProperty.suites || spotlightProperty.bedrooms || '—'}
                     </p>
                   </div>
@@ -659,8 +659,8 @@ export const HomePage: React.FC = () => {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                       Vagas
                     </p>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5 flex items-center gap-1.5">
-                      <Car className="w-3.5 h-3.5 text-[#0B2545]" />
+                    <p className="text-sm sm:text-base font-bold text-[#1E242B] mt-0.5 flex items-center gap-1.5">
+                      <Car className="w-3.5 h-3.5 text-[#B95636]" />
                       {spotlightProperty.parkingSpaces || '—'}
                     </p>
                   </div>
@@ -669,7 +669,7 @@ export const HomePage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     to={`/imovel/${spotlightProperty.slug}`}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition"
                   >
                     <span>Ver dossiê completo</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -682,7 +682,7 @@ export const HomePage: React.FC = () => {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#16A34A] hover:text-[#16A34A] transition"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#1E242B] hover:border-[#16A34A] hover:text-[#16A34A] transition"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Agendar</span>
@@ -696,37 +696,37 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* 4. PORTFÓLIO / ACERVO DE IMÓVEIS E FAZENDAS */}
-      <section id="acervo" className="py-16 sm:py-24 bg-[#F7F8FA]">
+      <section id="acervo" className="py-16 sm:py-24 bg-[#F8F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                 Portfólio Selecionado
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-                Apartamentos e Imóveis em Campina Grande
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E242B]">
+                Oportunidades em Porto Belo, Itapema e Bombinhas
               </h2>
             </div>
             <p className="text-sm font-semibold text-gray-500 tabular-nums">
               {filteredProperties.length}{' '}
-              {filteredProperties.length === 1 ? 'imóvel exibido' : 'imóveis exibidos'}
+              {filteredProperties.length === 1 ? 'frente exibida' : 'frentes exibidas'}
             </p>
           </div>
 
           {!loading && isTestMode && (
-            <div className="mb-8 rounded-2xl bg-[#FAF8F3] border border-[#E7DFCE] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#0F172A]">
+            <div className="mb-8 rounded-2xl bg-[#FCF8F2] border border-[#E8DFD3] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#1E242B]">
               <div>
-                <p className="font-bold text-[#0F172A]">
-                  Catálogo inicial carregado a partir do Instagram {config.instagramHandle}
+                <p className="font-bold text-[#1E242B]">
+                  Apresentação carregada a partir do Instagram {config.instagramHandle}
                 </p>
                 <p className="text-gray-600 mt-0.5">
-                  Exibindo os empreendimentos e ofertas reais de Campina Grande — PB. Ao cadastrar e
-                  publicar novos imóveis no painel Admin, o catálogo é atualizado em tempo real.
+                  Exibindo as frentes de consultoria em Porto Belo, Itapema e Bombinhas (SC). Ao cadastrar e
+                  publicar imóveis reais no painel Admin, o catálogo é atualizado em tempo real.
                 </p>
               </div>
               <Link
                 to="/admin"
-                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200 font-bold uppercase tracking-wider text-[#0B2545] hover:border-[#0B2545] transition"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-gray-200 font-bold uppercase tracking-wider text-[#B95636] hover:border-[#B95636] transition"
               >
                 <span>Gerenciar catálogo</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -744,8 +744,8 @@ export const HomePage: React.FC = () => {
               }}
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                 !activeCategoryChip && !filters.category
-                  ? 'bg-[#0B2545] text-white'
-                  : 'bg-white border border-gray-200 text-gray-700 hover:border-[#0B2545]'
+                  ? 'bg-[#B95636] text-white'
+                  : 'bg-white border border-gray-200 text-gray-700 hover:border-[#B95636]'
               }`}
             >
               Todos
@@ -763,8 +763,8 @@ export const HomePage: React.FC = () => {
                   }}
                   className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                     active
-                      ? 'bg-[#0B2545] text-white'
-                      : 'bg-white border border-gray-200 text-gray-700 hover:border-[#0B2545]'
+                      ? 'bg-[#B95636] text-white'
+                      : 'bg-white border border-gray-200 text-gray-700 hover:border-[#B95636]'
                   }`}
                 >
                   {CATEGORY_LABELS[cat]}
@@ -784,7 +784,7 @@ export const HomePage: React.FC = () => {
             </div>
           ) : filteredProperties.length === 0 ? (
             <div className="rounded-3xl bg-white border border-gray-200 p-10 text-center">
-              <h3 className="text-xl font-bold text-[#0F172A] mb-2">
+              <h3 className="text-xl font-bold text-[#1E242B] mb-2">
                 Nenhum imóvel encontrado para os filtros atuais
               </h3>
               <p className="text-sm text-gray-600 mb-6">
@@ -793,7 +793,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition cursor-pointer"
+                className="px-6 py-3 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition cursor-pointer"
               >
                 Limpar filtros
               </button>
@@ -817,10 +817,10 @@ export const HomePage: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="gsap-reveal lg:col-span-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-3">
                 Assessoria Completa
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] leading-tight mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E242B] leading-tight mb-4">
                 {config.phrase1}
               </h2>
               <p className="text-base text-gray-600 leading-relaxed mb-6">
@@ -829,7 +829,7 @@ export const HomePage: React.FC = () => {
               </p>
               <a
                 href="#atendimento"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B2545] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B95636] hover:underline"
               >
                 <span>Solicitar assessoria privada</span>
                 <ArrowRight className="w-4 h-4" />
@@ -840,12 +840,12 @@ export const HomePage: React.FC = () => {
               {ADVISORY_ITEMS.map((item) => (
                 <div
                   key={item.num}
-                  className="gsap-stagger-item rounded-3xl bg-[#F7F8FA] border border-gray-200/80 p-7 transition-all duration-300 hover:bg-white hover:shadow-[0_18px_40px_rgba(15,23,42,0.06)] hover:-translate-y-0.5"
+                  className="gsap-stagger-item rounded-3xl bg-[#F8F6F2] border border-gray-200/80 p-7 transition-all duration-300 hover:bg-white hover:shadow-[0_18px_40px_rgba(15,23,42,0.06)] hover:-translate-y-0.5"
                 >
-                  <span className="block text-3xl font-extrabold text-[#0B2545] tabular-nums mb-4">
+                  <span className="block text-3xl font-extrabold text-[#B95636] tabular-nums mb-4">
                     {item.num}
                   </span>
-                  <h3 className="text-lg font-bold text-[#0F172A] mb-2">{item.title}</h3>
+                  <h3 className="text-lg font-bold text-[#1E242B] mb-2">{item.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
                 </div>
               ))}
@@ -855,13 +855,13 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. EMPREENDIMENTOS / LANÇAMENTOS */}
-      <section id="empreendimentos" className="cv-section py-16 sm:py-24 bg-[#F7F8FA]">
+      <section id="empreendimentos" className="cv-section py-16 sm:py-24 bg-[#F8F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="gsap-reveal mb-10">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
               Empreendimentos & Lançamentos
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E242B]">
               Projetos Selecionados
             </h2>
           </div>
@@ -869,7 +869,7 @@ export const HomePage: React.FC = () => {
           {displayDevelopments.length === 0 ? (
             <div className="gsap-reveal rounded-3xl bg-white border border-gray-200 p-10 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] mb-2">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1E242B] mb-2">
                   Lançamentos em preparação
                 </h3>
                 <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
@@ -879,7 +879,7 @@ export const HomePage: React.FC = () => {
               </div>
               <a
                 href="#atendimento"
-                className="shrink-0 px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition"
+                className="shrink-0 px-7 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition"
               >
                 Receber novidades
               </a>
@@ -914,7 +914,7 @@ export const HomePage: React.FC = () => {
                           {dev.name}
                         </div>
                       )}
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0B2545] text-white text-[11px] font-bold uppercase tracking-wider">
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#B95636] text-white text-[11px] font-bold uppercase tracking-wider">
                         {dev.workStatus === 'lancamento'
                           ? 'Lançamento'
                           : dev.workStatus === 'em_obras'
@@ -927,7 +927,7 @@ export const HomePage: React.FC = () => {
                         <p className="text-xs text-gray-500 mb-1">
                           {[dev.neighborhood, dev.city].filter(Boolean).join(' · ')}
                         </p>
-                        <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0B2545] transition-colors">
+                        <h3 className="text-xl font-bold text-[#1E242B] group-hover:text-[#B95636] transition-colors">
                           {dev.name}
                         </h3>
                         {dev.expectedDelivery && (
@@ -936,7 +936,7 @@ export const HomePage: React.FC = () => {
                           </p>
                         )}
                       </div>
-                      <p className="mt-4 text-lg font-bold text-[#0B2545] tabular-nums">
+                      <p className="mt-4 text-lg font-bold text-[#B95636] tabular-nums">
                         {dev.startingPrice
                           ? `A partir de ${formatCurrencyBRL(dev.startingPrice)}`
                           : 'Sob consulta'}
@@ -956,15 +956,15 @@ export const HomePage: React.FC = () => {
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
             <div className="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                   Explore por Localização e Tipo
                 </p>
-                <h2 className="text-3xl font-bold text-[#0F172A]">
+                <h2 className="text-3xl font-bold text-[#1E242B]">
                   Regiões e Segmentos Disponíveis
                 </h2>
               </div>
 
-              <div className="inline-flex p-1 rounded-full bg-[#F7F8FA] border border-gray-200 self-start">
+              <div className="inline-flex p-1 rounded-full bg-[#F8F6F2] border border-gray-200 self-start">
                 {(
                   [
                     ['bairros', 'Bairros'],
@@ -978,8 +978,8 @@ export const HomePage: React.FC = () => {
                     onClick={() => setExploreTab(key)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
                       exploreTab === key
-                        ? 'bg-[#0B2545] text-white'
-                        : 'text-gray-600 hover:text-[#0F172A]'
+                        ? 'bg-[#B95636] text-white'
+                        : 'text-gray-600 hover:text-[#1E242B]'
                     }`}
                   >
                     {label}
@@ -1009,9 +1009,9 @@ export const HomePage: React.FC = () => {
                     }
                     scrollToAcervo();
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F7F8FA] border border-gray-200 text-xs font-semibold text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F6F2] border border-gray-200 text-xs font-semibold text-[#1E242B] hover:border-[#B95636] hover:text-[#B95636] transition cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#0B2545]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#B95636]" />
                   <span>{item.label}</span>
                   <span className="text-gray-400 tabular-nums">({item.count})</span>
                 </button>
@@ -1045,7 +1045,7 @@ export const HomePage: React.FC = () => {
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : (
-                    <div className="absolute inset-0 bg-[#F7F8FA]" />
+                    <div className="absolute inset-0 bg-[#F8F6F2]" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
                   <div className="relative z-10 h-full p-6 flex flex-col justify-end text-white">
@@ -1061,16 +1061,16 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* 8. SOBRE O CORRETOR — MÁRCIO VENÂNCIO */}
-      <section id="sobre" className="cv-section py-16 sm:py-24 bg-[#F7F8FA]">
+      {/* 8. SOBRE A CORRETORA — LUCIANA MORENO */}
+      <section id="sobre" className="cv-section py-16 sm:py-24 bg-[#F8F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Coluna Esquerda: Retrato completo + Credenciais Oficiais */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="gsap-curtain relative rounded-3xl overflow-hidden border border-gray-200 bg-white flex flex-col shadow-[0_20px_50px_rgba(11,37,69,0.08)]">
-                <div className="relative w-full overflow-hidden bg-[#041428]">
+              <div className="gsap-curtain relative rounded-3xl overflow-hidden border border-gray-200 bg-white flex flex-col shadow-[0_20px_50px_rgba(185,86,54,0.08)]">
+                <div className="relative w-full overflow-hidden bg-[#F4F3F1]">
                   <img
-                    src={config.brokerPhotoUrl || '/src/assets/images/broker_marcio_final.jpg'}
+                    src={config.brokerPhotoUrl || '/src/assets/images/broker_luciana_final.jpg'}
                     alt={config.brokerName}
                     loading="lazy"
                     decoding="async"
@@ -1078,13 +1078,13 @@ export const HomePage: React.FC = () => {
                     className="w-full h-auto max-h-[600px] object-cover object-top block"
                   />
                   {config.logoUrl && (
-                    <div className="absolute top-4 left-4 px-2.5 py-2 rounded-2xl bg-[#041428]/92 border border-[#C59B38]/40 shadow-md">
+                    <div className="absolute top-4 left-4 w-11 h-11 rounded-xl bg-[#1E242B]/95 border border-[#E5A93C]/45 shadow-md overflow-hidden flex items-center justify-center">
                       <img
                         src={config.logoUrl}
                         alt={config.brandName}
                         loading="lazy"
                         decoding="async"
-                        className="h-8 w-auto object-contain rounded-lg"
+                        className="w-11 h-11 object-contain"
                       />
                     </div>
                   )}
@@ -1092,14 +1092,14 @@ export const HomePage: React.FC = () => {
 
                 <div className="bg-white border-t border-gray-100 p-5 sm:p-6 flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-lg text-[#0F172A] leading-tight">
+                    <p className="font-bold text-lg text-[#1E242B] leading-tight">
                       {config.brokerName}
                     </p>
                     <p className="text-xs font-medium text-gray-500 mt-1">
-                      Atendimento Direto · {config.brandName}
+                      Estrategista de Ciclo Imobiliário
                     </p>
                   </div>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#FAF8F3] border border-[#E7DFCE] text-[11px] font-bold uppercase tracking-wider text-[#0B2545] shrink-0">
+                  <span className="px-3.5 py-1.5 rounded-full bg-[#FCF8F2] border border-[#E8DFD3] text-[11px] font-bold uppercase tracking-wider text-[#B95636] shrink-0">
                     {config.creci}
                   </span>
                 </div>
@@ -1111,81 +1111,101 @@ export const HomePage: React.FC = () => {
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
                     Identidade Profissional & Região
                   </p>
-                  <span className="w-2 h-2 rounded-full bg-[#0B2545]" />
+                  <span className="w-2 h-2 rounded-full bg-[#B95636]" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F7F8FA]">
-                    <Award className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F6F2]">
+                    <Award className="w-4 h-4 text-[#B95636] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                         Registro Oficial
                       </p>
-                      <p className="text-xs font-bold text-[#0F172A] mt-0.5">{config.creci}</p>
+                      <p className="text-xs font-bold text-[#1E242B] mt-0.5">{config.creci}</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F7F8FA]">
-                    <Compass className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F6F2]">
+                    <Compass className="w-4 h-4 text-[#B95636] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                         Especialidade
                       </p>
-                      <p className="text-xs font-bold text-[#0F172A] mt-0.5">
+                      <p className="text-xs font-bold text-[#1E242B] mt-0.5">
                         {config.specialty}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F7F8FA]">
-                    <MapPin className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F6F2]">
+                    <MapPin className="w-4 h-4 text-[#B95636] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                         Área de Atuação
                       </p>
-                      <p className="text-xs font-bold text-[#0F172A] mt-0.5">
+                      <p className="text-xs font-bold text-[#1E242B] mt-0.5">
                         {config.cityRegion}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F7F8FA]">
-                    <Instagram className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F6F2]">
+                    <Instagram className="w-4 h-4 text-[#B95636] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                         Canal Oficial
                       </p>
-                      <p className="text-xs font-bold text-[#0F172A] mt-0.5">
+                      <p className="text-xs font-bold text-[#1E242B] mt-0.5">
                         {config.instagramHandle}
                       </p>
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-gray-500 leading-relaxed pt-2 border-t border-gray-100">
-                  Parceiro <strong>@casaparaibananeg.imobiliarios</strong> — atendimento próximo e
-                  transparente em todas as etapas até a entrega das chaves.
-                </p>
+                <div className="text-xs text-gray-500 leading-relaxed pt-3 border-t border-gray-100 space-y-1.5">
+                  <p>
+                    <strong className="text-[#15803D]">Aberta 24 horas</strong> · Consultoria para
+                    investidores na <strong>Costa Esmeralda</strong> (Itapema, Porto Belo &amp;
+                    Bombinhas).
+                  </p>
+                  {config.publicEmail && (
+                    <p>
+                      E-mail:{' '}
+                      <a
+                        href={`mailto:${config.publicEmail}`}
+                        className="font-semibold text-[#B95636] hover:underline"
+                      >
+                        {config.publicEmail}
+                      </a>
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Coluna Direita: Perfil Interativo do Corretor */}
+            {/* Coluna Direita: Perfil Interativo da Corretora */}
             <div className="gsap-reveal lg:col-span-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
-                Sobre o Corretor · {config.creci}
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-3">
+                Sobre a Corretora · {config.creci}
               </p>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.08] mb-3">
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E242B] leading-[1.08] mb-3">
                 {config.brokerName}
               </h2>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-7">
-                <p className="font-editorial italic text-2xl sm:text-3xl text-[#0B2545] font-semibold">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-7">
+                <p className="font-editorial italic text-2xl sm:text-3xl text-[#B95636] font-semibold">
                   “{config.phrase1}”
                 </p>
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C59B38]">
-                  · {config.phrase2}
-                </span>
+                {config.signatureUrl && (
+                  <img
+                    src={config.signatureUrl}
+                    alt={`Assinatura de ${config.brokerName}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-9 sm:h-10 w-auto object-contain opacity-90"
+                  />
+                )}
               </div>
 
               <div className="inline-flex flex-wrap p-1.5 rounded-full bg-white border border-gray-200 mb-6 gap-1">
                 {(
                   [
-                    ['visao', 'Compromisso & Propósito'],
-                    ['especialidades', 'Serviços'],
+                    ['visao', 'Olá, Muito Prazer'],
+                    ['especialidades', 'Especialidades'],
                     ['metodo', 'Como Funciona'],
                   ] as const
                 ).map(([key, label]) => (
@@ -1195,8 +1215,8 @@ export const HomePage: React.FC = () => {
                     onClick={() => setAboutTab(key)}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer ${
                       aboutTab === key
-                        ? 'bg-[#0B2545] text-white shadow-xs'
-                        : 'text-gray-600 hover:text-[#0F172A]'
+                        ? 'bg-[#B95636] text-white shadow-xs'
+                        : 'text-gray-600 hover:text-[#1E242B]'
                     }`}
                   >
                     {label}
@@ -1208,77 +1228,89 @@ export const HomePage: React.FC = () => {
                 <div className="space-y-5">
                   <div className="rounded-3xl bg-white border border-gray-200 p-6 sm:p-8 shadow-xs space-y-5">
                     <div className="space-y-4">
-                      <p className="text-sm sm:text-base text-[#0F172A] leading-relaxed">
-                        <strong>{config.brokerName}</strong> (João Márcio) é Corretor de Imóveis
-                        registrado no <strong>{config.creci}</strong>, atuando em{' '}
-                        <strong>{config.cityRegion}</strong> em parceria com a{' '}
-                        <strong>Casa Paraibana Negócios Imobiliários</strong>{' '}
-                        (<strong>@casaparaibananeg.imobiliarios</strong>).
+                      <p className="text-sm sm:text-base text-[#1E242B] leading-relaxed">
+                        <strong>{config.brokerName}</strong> ({config.creci}) é{' '}
+                        <strong>Estrategista de Ciclo Imobiliário</strong>, consultora para
+                        investidores, <strong>Bacharel em Ciências Contábeis</strong> e{' '}
+                        <strong>especialista em custos e investimentos imobiliários</strong> na{' '}
+                        <strong>{config.cityRegion}</strong>.
                       </p>
                       <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                        Nosso foco é simplificar cada passo da conquista do seu novo lar — desde a
-                        escolha do apartamento ideal e simulação de financiamento com subsídio e
-                        possibilidade de entrada zero*, até a regularização documental e entrega das
-                        chaves.
+                        Com o princípio <strong className="text-[#B95636]">“Fundação é onde nasce a margem”</strong>,
+                        alia rigor analítico e redução de custo de compra para tornar sua jornada de
+                        investimentos tão <strong className="text-[#D99316]">emocionante</strong>{' '}
+                        quanto uma tarde ensolarada na praia.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-gray-100">
-                      <div className="rounded-2xl bg-[#F7F8FA] p-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C59B38]">
-                          Pilar 01
+                      <div className="rounded-2xl bg-[#F8F6F2] p-4">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D99316]">
+                          Formação
                         </p>
-                        <p className="text-sm font-bold text-[#0F172A] mt-1">
-                          Compromisso com você
+                        <p className="text-sm font-bold text-[#1E242B] mt-1">
+                          Ciências Contábeis
                         </p>
                         <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                          Dedicação real para entender sua renda, prazo e objetivo familiar.
+                          Análise financeira e visão clara dos custos envolvidos na aquisição.
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-[#F7F8FA] p-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C59B38]">
-                          Pilar 02
+                      <div className="rounded-2xl bg-[#F8F6F2] p-4">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D99316]">
+                          Especialidade
                         </p>
-                        <p className="text-sm font-bold text-[#0F172A] mt-1">
-                          Transparência em cada negócio
+                        <p className="text-sm font-bold text-[#1E242B] mt-1">
+                          Redução de Custo de Compra
                         </p>
                         <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                          Clareza total sobre parcelas, subsídios, documentação e prazos.
+                          Estratégia de fluxo, taxas e negociação com lógica e clareza.
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-[#F7F8FA] p-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C59B38]">
-                          Pilar 03
+                      <div className="rounded-2xl bg-[#F8F6F2] p-4">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D99316]">
+                          Essência
                         </p>
-                        <p className="text-sm font-bold text-[#0F172A] mt-1">
-                          Realizando sonhos
+                        <p className="text-sm font-bold text-[#1E242B] mt-1">
+                          Mar & Proteção Animal
                         </p>
                         <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                          Acompanhamento próximo da simulação à entrega das chaves.
+                          Apaixonada pelo mar, protetora dos animais e atendimento humano.
                         </p>
                       </div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded-3xl bg-[#FAF8F3] border border-[#E7DFCE] p-6">
-                      <ShieldCheck className="w-5 h-5 text-[#0B2545] mb-3" />
-                      <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Atendimento pelo WhatsApp
+                    <div className="rounded-3xl bg-[#FCF8F2] border border-[#E8DFD3] p-6">
+                      <ShieldCheck className="w-5 h-5 text-[#B95636] mb-3" />
+                      <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1E242B] mb-1.5">
+                        Atendimento 24h · WhatsApp &amp; E-mail
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                        Tire dúvidas, receba tabelas atualizadas e faça sua simulação diretamente
-                        pelo número <strong>{config.publicPhone}</strong>.
+                        Fale diretamente com Luciana Moreno pelo número{' '}
+                        <strong>{config.publicPhone}</strong>
+                        {config.publicEmail ? (
+                          <>
+                            {' '}ou pelo e-mail{' '}
+                            <a
+                              href={`mailto:${config.publicEmail}`}
+                              className="font-semibold text-[#B95636] hover:underline break-all"
+                            >
+                              {config.publicEmail}
+                            </a>
+                          </>
+                        ) : null}
+                        .
                       </p>
                     </div>
                     <div className="rounded-3xl bg-white border border-gray-200 p-6">
-                      <FileCheck2 className="w-5 h-5 text-[#C59B38] mb-3" />
-                      <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Segurança & Regularização
+                      <FileCheck2 className="w-5 h-5 text-[#D99316] mb-3" />
+                      <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1E242B] mb-1.5">
+                        Lógica & Transparência
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                        Orientação completa sobre aprovação bancária, ITBI, cartório e contrato para
-                        você fechar negócio com tranquilidade.
+                        Cada proposta passa por leitura detalhada de fluxo, correções e despesas
+                        para você decidir com total tranquilidade.
                       </p>
                     </div>
                   </div>
@@ -1288,59 +1320,59 @@ export const HomePage: React.FC = () => {
               {aboutTab === 'especialidades' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="rounded-3xl bg-white border border-gray-200 p-6 space-y-3">
-                    <Building2 className="w-5 h-5 text-[#0B2545]" />
-                    <h3 className="text-base font-bold text-[#0F172A]">
-                      Lançamentos em Campina Grande
+                    <Building2 className="w-5 h-5 text-[#B95636]" />
+                    <h3 className="text-base font-bold text-[#1E242B]">
+                      Porto Belo, Itapema e Bombinhas
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      Residenciais como Vitta Aurea, Vitta Serena e Vitória Régia com lazer completo
-                      e excelente localização.
+                      Atuação consultiva no litoral norte catarinense com foco em Meia Praia,
+                      Porto Belo e Bombinhas.
                     </p>
                     <ul className="pt-2 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
-                      <li>• Apartamentos de 2 quartos (44 a 46,13 m²)</li>
-                      <li>• Piscina, área gourmet e vaga de garagem</li>
+                      <li>• Imóveis na planta e prontos para morar</li>
+                      <li>• Foco em valorização e qualidade de vida</li>
                     </ul>
                   </div>
                   <div className="rounded-3xl bg-white border border-gray-200 p-6 space-y-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#C59B38]" />
-                    <h3 className="text-base font-bold text-[#0F172A]">
-                      Financiamento Facilitado
+                    <CheckCircle2 className="w-5 h-5 text-[#D99316]" />
+                    <h3 className="text-base font-bold text-[#1E242B]">
+                      Redução de Custo de Compra
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      Análise de crédito para renda a partir de R$ 2.000, com condições que cabem no
-                      seu orçamento.
+                      Estruturação estratégica de pagamento e negociação com olhar contábil para
+                      diminuir seu desembolso total.
                     </p>
                     <ul className="pt-2 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
-                      <li>• Possibilidade de entrada zero*</li>
-                      <li>• Subsídio de até R$ 55 mil* e parcelamento da entrada</li>
+                      <li>• Leitura comparativa de índices e reforços</li>
+                      <li>• Planejamento claro antes da assinatura</li>
                     </ul>
                   </div>
                   <div className="rounded-3xl bg-white border border-gray-200 p-6 space-y-3">
-                    <FileCheck2 className="w-5 h-5 text-[#0B2545]" />
-                    <h3 className="text-base font-bold text-[#0F172A]">
-                      Regularização & Documentação
+                    <FileCheck2 className="w-5 h-5 text-[#B95636]" />
+                    <h3 className="text-base font-bold text-[#1E242B]">
+                      Visão Contábil Aplicada
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      Conferência de certidões, escritura e registro para garantir segurança total na
-                      compra e venda.
+                      Bacharel em Ciências Contábeis trazendo lógica, clareza tributária e segurança
+                      nos números de cada investimento.
                     </p>
                     <ul className="pt-2 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
-                      <li>• Orientação de ITBI e cartório</li>
-                      <li>• Acompanhamento contratual completo</li>
+                      <li>• Análise de despesas de aquisição e manutenção</li>
+                      <li>• Conferência documental transparente</li>
                     </ul>
                   </div>
-                  <div className="rounded-3xl bg-[#FAF8F3] border border-[#E7DFCE] p-6 space-y-3">
-                    <Trees className="w-5 h-5 text-[#C59B38]" />
-                    <h3 className="text-base font-bold text-[#0F172A]">
-                      Assessoria Imobiliária
+                  <div className="rounded-3xl bg-[#FCF8F2] border border-[#E8DFD3] p-6 space-y-3">
+                    <Trees className="w-5 h-5 text-[#D99316]" />
+                    <h3 className="text-base font-bold text-[#1E242B]">
+                      Atendimento Humano & Próximo
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      Atendimento personalizado para compra, venda e investimento em Campina Grande
-                      — PB.
+                      Consultoria conduzida diretamente por Luciana Moreno (CRECI-SC 64580), do
+                      primeiro diálogo ao pós-venda.
                     </p>
-                    <ul className="pt-2 border-t border-[#E7DFCE] space-y-1.5 text-xs text-gray-700">
-                      <li>• Apartamentos a partir de R$ 170 mil</li>
-                      <li>• Visitas agendadas diretamente com o corretor</li>
+                    <ul className="pt-2 border-t border-[#E8DFD3] space-y-1.5 text-xs text-gray-700">
+                      <li>• Respeito ao seu momento e orçamento</li>
+                      <li>• Comunicação objetiva e sem pressão</li>
                     </ul>
                   </div>
                 </div>
@@ -1351,34 +1383,34 @@ export const HomePage: React.FC = () => {
                   {[
                     {
                       step: '01',
-                      title: 'Conversa Inicial & Perfil',
-                      desc: 'Você informa sua renda, bairro de preferência e se busca apartamento pronto ou na planta em Campina Grande — PB.',
+                      title: 'Diagnóstico & Objetivo',
+                      desc: 'Conversamos sobre seu perfil, cidade preferida (Porto Belo, Itapema ou Bombinhas) e objetivo de moradia ou investimento.',
                     },
                     {
                       step: '02',
-                      title: 'Simulação de Financiamento',
-                      desc: 'Avaliamos subsídio, possibilidade de entrada zero* e parcelamento até a entrega para definir o melhor plano.',
+                      title: 'Análise de Custos & Cenários',
+                      desc: 'Avaliamos fluxos, correções e estratégias para redução de custo de compra com lógica e clareza.',
                     },
                     {
                       step: '03',
-                      title: 'Visita & Escolha do Imóvel',
-                      desc: 'Apresentação presencial ou online dos residenciais que se encaixam no seu orçamento e necessidade.',
+                      title: 'Seleção & Visita Assistida',
+                      desc: 'Apresentação presencial ou online das oportunidades que fazem sentido financeiro e de estilo de vida.',
                     },
                     {
                       step: '04',
-                      title: 'Aprovação & Chaves na Mão',
-                      desc: 'Suporte completo na aprovação bancária, documentação, ITBI/cartório e assinatura do contrato.',
+                      title: 'Negociação & Fechamento Seguro',
+                      desc: 'Acompanhamento completo na negociação, documentação e assinatura até a entrega das chaves.',
                     },
                   ].map((item) => (
                     <div
                       key={item.step}
                       className="flex items-start gap-4 pb-4 border-b border-gray-100 last:border-b-0 last:pb-0"
                     >
-                      <span className="w-9 h-9 rounded-full bg-[#FAF8F3] border border-[#E7DFCE] flex items-center justify-center text-xs font-extrabold text-[#0B2545] tabular-nums shrink-0">
+                      <span className="w-9 h-9 rounded-full bg-[#FCF8F2] border border-[#E8DFD3] flex items-center justify-center text-xs font-extrabold text-[#B95636] tabular-nums shrink-0">
                         {item.step}
                       </span>
                       <div>
-                        <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
+                        <h3 className="text-sm sm:text-base font-bold text-[#1E242B]">
                           {item.title}
                         </h3>
                         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-1">
@@ -1416,7 +1448,7 @@ export const HomePage: React.FC = () => {
                         targetType: 'about_section',
                       })
                     }
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition shadow-xs"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition shadow-xs"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{config.ctaLabel}</span>
@@ -1428,7 +1460,7 @@ export const HomePage: React.FC = () => {
                     href={config.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#1E242B] hover:border-[#B95636] hover:text-[#B95636] transition"
                   >
                     <Instagram className="w-4 h-4" />
                     <span>{config.instagramHandle}</span>
@@ -1437,7 +1469,7 @@ export const HomePage: React.FC = () => {
 
                 <a
                   href="#atendimento"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#0B2545] hover:text-[#0B2545] transition"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gray-200 bg-white text-xs font-bold uppercase tracking-wider text-gray-700 hover:border-[#B95636] hover:text-[#B95636] transition"
                 >
                   <span>Enviar mensagem</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1450,34 +1482,34 @@ export const HomePage: React.FC = () => {
           <div className="gsap-reveal mt-12 rounded-3xl bg-white border border-gray-200 p-6 sm:p-8 shadow-xs">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:divide-x md:divide-gray-200">
               <div className="md:pr-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
-                  01 · Portfólio & Lançamentos
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
+                  01 · Estratégia & Custos
                 </p>
-                <h3 className="text-base font-bold text-[#0F172A] mb-1.5">
-                  Apartamentos e Lançamentos Selecionados
+                <h3 className="text-base font-bold text-[#1E242B] mb-1.5">
+                  Redução Real do Custo de Compra
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Acesso direto a apartamentos na planta e prontos para morar em {config.cityRegion},
-                  com possibilidades de entrada zero e subsídio.
+                  Avaliação técnica em {config.cityRegion}, comparando fluxos e condições para
+                  decisões lógicas e econômicas.
                 </p>
               </div>
               <div className="md:px-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
-                  02 · Visitas Privadas Assistidas
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
+                  02 · Visitas Assistidas
                 </p>
-                <h3 className="text-base font-bold text-[#0F172A] mb-1.5">
+                <h3 className="text-base font-bold text-[#1E242B] mb-1.5">
                   Roteiros Personalizados Sem Pressa
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Agendamento com hora marcada e presença pessoal do corretor para avaliar cada
-                  detalhe construtivo, localização e condição de financiamento.
+                  Agendamento com hora marcada e presença pessoal da corretora para avaliar cada
+                  detalhe construtivo, localização e custo total.
                 </p>
               </div>
               <div className="md:pl-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                   03 · Fechamento Seguro
                 </p>
-                <h3 className="text-base font-bold text-[#0F172A] mb-1.5">
+                <h3 className="text-base font-bold text-[#1E242B] mb-1.5">
                   Condução Completa Até a Escritura
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -1494,12 +1526,12 @@ export const HomePage: React.FC = () => {
       <section className="py-14 bg-white border-y border-gray-100">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           {config.officeAddress ? (
-            <div className="gsap-reveal rounded-3xl bg-[#F7F8FA] border border-gray-200 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="gsap-reveal rounded-3xl bg-[#F8F6F2] border border-gray-200 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                   Onde nos encontrar
                 </p>
-                <h3 className="text-2xl font-bold text-[#0F172A] mb-1">{config.brandName}</h3>
+                <h3 className="text-2xl font-bold text-[#1E242B] mb-1">{config.brandName}</h3>
                 <p className="text-sm text-gray-600">{config.officeAddress}</p>
               </div>
               <a
@@ -1508,19 +1540,19 @@ export const HomePage: React.FC = () => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition shrink-0"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Traçar rota</span>
               </a>
             </div>
           ) : (
-            <div className="gsap-reveal rounded-3xl bg-[#F7F8FA] border border-gray-200 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="gsap-reveal rounded-3xl bg-[#F8F6F2] border border-gray-200 p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-2">
                   Área de Atuação
                 </p>
-                <h3 className="text-2xl font-bold text-[#0F172A] mb-1">
+                <h3 className="text-2xl font-bold text-[#1E242B] mb-1">
                   Atendimento exclusivo em {config.cityRegion}
                 </h3>
                 <p className="text-sm text-gray-600">
@@ -1532,7 +1564,7 @@ export const HomePage: React.FC = () => {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition shrink-0"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition shrink-0"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{config.ctaLabel}</span>
@@ -1544,14 +1576,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 10. ATENDIMENTO EM 3 PASSOS + FORMULÁRIO CREME */}
-      <section id="atendimento" className="cv-section py-16 sm:py-24 bg-[#F7F8FA]">
+      <section id="atendimento" className="cv-section py-16 sm:py-24 bg-[#F8F6F2]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="gsap-reveal lg:col-span-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B2545] mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B95636] mb-3">
                 Atendimento Privado
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E242B] mb-8">
                 Como funciona sua visita
               </h2>
 
@@ -1559,29 +1591,29 @@ export const HomePage: React.FC = () => {
                 {[
                   {
                     n: '01',
-                    t: 'Escolha o imóvel ou lançamento',
-                    d: 'Navegue pelos residenciais de Campina Grande ou informe seu perfil para receber opções sob medida.',
+                    t: 'Compartilhe seu objetivo',
+                    d: 'Conte se busca investir ou morar em Porto Belo, Itapema ou Bombinhas e qual seu perfil de orçamento.',
                   },
                   {
                     n: '02',
-                    t: 'Fale diretamente com Márcio Venâncio',
-                    d: 'Tire dúvidas sobre renda, subsídio, entrada zero* e localização com atendimento rápido pelo WhatsApp.',
+                    t: 'Fale diretamente com Luciana Moreno',
+                    d: 'Receba uma análise clara de custos, estratégias de redução de compra e opções alinhadas ao que você procura.',
                   },
                   {
                     n: '03',
-                    t: 'Simulação e visita agendada',
-                    d: 'Acompanhamento transparente em todas as etapas até a entrega das chaves.',
+                    t: 'Decisão segura e acompanhamento',
+                    d: 'Condução transparente em visitas, negociação, documentação e fechamento até as chaves.',
                   },
                 ].map((step) => (
                   <div
                     key={step.n}
                     className="gsap-stagger-item flex items-start gap-4 pb-6 border-b border-gray-200 last:border-b-0"
                   >
-                    <span className="text-2xl font-extrabold text-[#0B2545] tabular-nums shrink-0">
+                    <span className="text-2xl font-extrabold text-[#B95636] tabular-nums shrink-0">
                       {step.n}
                     </span>
                     <div>
-                      <h3 className="text-base font-bold text-[#0F172A] mb-1">{step.t}</h3>
+                      <h3 className="text-base font-bold text-[#1E242B] mb-1">{step.t}</h3>
                       <p className="text-sm text-gray-600 leading-relaxed">{step.d}</p>
                     </div>
                   </div>
@@ -1599,8 +1631,8 @@ export const HomePage: React.FC = () => {
       {/* 11. CTA FINAL CENTRALIZADO (TEMA CLARO) */}
       <section className="py-16 sm:py-20 bg-white border-t border-gray-100">
         <div className="gsap-reveal max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <Sparkles className="w-6 h-6 text-[#C59B38] mx-auto mb-4" />
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] mb-3">
+          <Sparkles className="w-6 h-6 text-[#D99316] mx-auto mb-4" />
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E242B] mb-3">
             {config.phrase2}
           </h2>
           <p className="text-base text-gray-600 mb-8">
@@ -1619,7 +1651,7 @@ export const HomePage: React.FC = () => {
                     targetType: 'final_cta',
                   })
                 }
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] transition"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] transition"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{config.ctaLabel}</span>
@@ -1627,7 +1659,7 @@ export const HomePage: React.FC = () => {
             )}
             <a
               href="#atendimento"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] hover:text-[#0B2545] transition"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-300 text-xs font-bold uppercase tracking-wider text-[#1E242B] hover:border-[#B95636] hover:text-[#B95636] transition"
             >
               <span>Enviar mensagem</span>
             </a>

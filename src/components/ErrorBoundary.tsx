@@ -24,10 +24,10 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-white text-[#0F172A] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full rounded-3xl border border-gray-200 bg-[#F7F8FA] p-8 text-center">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#0B2545] mb-3">
-              MÁRCIO VENÂNCIO
+        <div className="min-h-screen bg-white text-[#1E242B] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full rounded-3xl border border-gray-200 bg-[#F8F6F2] p-8 text-center">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#B95636] mb-3">
+              LUCIANA MORENO
             </p>
             <h1 className="text-2xl font-bold mb-3">Algo saiu do esperado</h1>
             <p className="text-sm text-gray-600 mb-6 break-words">
@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition cursor-pointer"
+              className="px-6 py-3 rounded-full bg-[#B95636] text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition cursor-pointer"
             >
               Recarregar página
             </button>

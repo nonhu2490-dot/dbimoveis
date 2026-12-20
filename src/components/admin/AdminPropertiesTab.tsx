@@ -52,13 +52,13 @@ function createEmptyProperty(order: number): Property {
   return {
     id: generateId('prop'),
     slug: '',
-    code: `MV-${100 + order}`,
+    code: `LM-${100 + order}`,
     title: '',
     purpose: 'venda',
     category: 'apartamento',
     price: null,
     priceOnRequest: false,
-    city: 'Campina Grande',
+    city: 'Itapema',
     neighborhood: '',
     region: '',
     address: '',
@@ -460,10 +460,10 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
       <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-100">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B2545]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#B95636]">
               {isNew ? 'Novo Cadastro' : `Editando · ${editing.code}`}
             </p>
-            <h2 className="text-xl font-bold text-[#0F172A]">
+            <h2 className="text-xl font-bold text-[#1E242B]">
               {editing.title || 'Novo Imóvel'}
             </h2>
           </div>
@@ -492,17 +492,17 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
         )}
 
         {uploadStatus.active && (
-          <div className="p-4 rounded-2xl bg-[#F7F8FA] border border-gray-200">
+          <div className="p-4 rounded-2xl bg-[#F8F6F2] border border-gray-200">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
               <span className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#0B2545]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#B95636]" />
                 {uploadStatus.label}
               </span>
               <span className="tabular-nums">{uploadStatus.progress}%</span>
             </div>
             <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
               <div
-                className="h-full bg-[#0B2545] transition-all"
+                className="h-full bg-[#B95636] transition-all"
                 style={{ width: `${uploadStatus.progress}%` }}
               />
             </div>
@@ -751,8 +751,8 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
 
           {/* Campos Rurais específicos */}
           {rural && (
-            <div className="rounded-2xl bg-[#F7F8FA] border border-gray-200 p-5 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B2545]">
+            <div className="rounded-2xl bg-[#F8F6F2] border border-gray-200 p-5 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#B95636]">
                 Dados Rurais (Fazenda / Sítio / Chácara)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -909,10 +909,10 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
           )}
 
           {/* Fotos + Marca d'Água Automática */}
-          <div className="rounded-2xl bg-[#F7F8FA] border border-gray-200 p-5 space-y-4">
+          <div className="rounded-2xl bg-[#F8F6F2] border border-gray-200 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#1E242B]">
                   Fotos do Imóvel (Original Preservado + Marca D’Água Automática)
                 </p>
                 <p className="text-xs text-gray-500 mt-0.5">
@@ -934,7 +934,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] cursor-pointer">
+              <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] cursor-pointer">
                 <ImagePlus className="w-4 h-4" />
                 <span>Enviar fotos</span>
                 <input
@@ -950,9 +950,9 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                 type="button"
                 onClick={handleAiAnalyze}
                 disabled={aiLoading || editing.photos.length === 0}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#0F172A] hover:border-[#0B2545] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-white text-xs font-bold uppercase tracking-wider text-[#1E242B] hover:border-[#B95636] disabled:opacity-50 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#C59B38]" />
+                <Sparkles className="w-4 h-4 text-[#D99316]" />
                 <span>{aiLoading ? 'Analisando...' : 'Sugerir descrição com IA'}</span>
               </button>
             </div>
@@ -972,7 +972,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                         className="w-full h-full object-cover"
                       />
                       {ph.isCover && (
-                        <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-[#0B2545] text-white text-[10px] font-bold uppercase">
+                        <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-[#B95636] text-white text-[10px] font-bold uppercase">
                           Capa
                         </span>
                       )}
@@ -1010,7 +1010,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                                 })),
                               })
                             }
-                            className="px-2 py-1 rounded-lg bg-[#F7F8FA] hover:bg-gray-200 font-semibold cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-[#F8F6F2] hover:bg-gray-200 font-semibold cursor-pointer"
                           >
                             Capa
                           </button>
@@ -1018,14 +1018,14 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                         <button
                           type="button"
                           onClick={() => setComparePhoto(ph)}
-                          className="px-2 py-1 rounded-lg bg-[#F7F8FA] hover:bg-gray-200 font-semibold cursor-pointer"
+                          className="px-2 py-1 rounded-lg bg-[#F8F6F2] hover:bg-gray-200 font-semibold cursor-pointer"
                         >
                           Antes/Depois
                         </button>
                         <button
                           type="button"
                           onClick={() => handleTogglePhotoWatermark(ph, !ph.watermarked)}
-                          className="px-2 py-1 rounded-lg bg-[#F7F8FA] hover:bg-gray-200 font-semibold cursor-pointer"
+                          className="px-2 py-1 rounded-lg bg-[#F8F6F2] hover:bg-gray-200 font-semibold cursor-pointer"
                         >
                           {ph.watermarked ? 'Remover marca' : 'Reaplicar marca'}
                         </button>
@@ -1037,7 +1037,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                               [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
                               setEditing({ ...editing, photos: next });
                             }}
-                            className="p-1 rounded-lg bg-[#F7F8FA] cursor-pointer"
+                            className="p-1 rounded-lg bg-[#F8F6F2] cursor-pointer"
                             aria-label="Mover para cima"
                           >
                             <ArrowUp className="w-3.5 h-3.5" />
@@ -1051,7 +1051,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                               [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
                               setEditing({ ...editing, photos: next });
                             }}
-                            className="p-1 rounded-lg bg-[#F7F8FA] cursor-pointer"
+                            className="p-1 rounded-lg bg-[#F8F6F2] cursor-pointer"
                             aria-label="Mover para baixo"
                           >
                             <ArrowDown className="w-3.5 h-3.5" />
@@ -1080,12 +1080,12 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
 
           {/* Vídeo Real & Visita 360/3D */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#F7F8FA] border border-gray-200 p-5 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+            <div className="rounded-2xl bg-[#F8F6F2] border border-gray-200 p-5 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1E242B]">
                 Vídeo Real do Imóvel (até 500 MB direto ao Blob)
               </p>
-              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-gray-300 text-xs font-semibold cursor-pointer hover:border-[#0B2545]">
-                <Video className="w-4 h-4 text-[#0B2545]" />
+              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-gray-300 text-xs font-semibold cursor-pointer hover:border-[#B95636]">
+                <Video className="w-4 h-4 text-[#B95636]" />
                 <span>Enviar vídeo (MP4/MOV/WebM)</span>
                 <input
                   type="file"
@@ -1118,8 +1118,8 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
               )}
             </div>
 
-            <div className="rounded-2xl bg-[#F7F8FA] border border-gray-200 p-5 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+            <div className="rounded-2xl bg-[#F8F6F2] border border-gray-200 p-5 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1E242B]">
                 Panorâmica 360° & Plantas
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1214,7 +1214,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                     setFeatureInput('');
                   }
                 }}
-                className="px-4 py-2 rounded-xl bg-[#F7F8FA] border border-gray-200 text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#F8F6F2] border border-gray-200 text-xs font-bold cursor-pointer"
               >
                 Adicionar
               </button>
@@ -1223,7 +1223,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
               {editing.features.map((f, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F8FA] border border-gray-200 text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F6F2] border border-gray-200 text-xs"
                 >
                   {f}
                   <button
@@ -1296,7 +1296,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="px-8 py-3.5 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] disabled:opacity-50 cursor-pointer"
+              className="px-8 py-3.5 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] disabled:opacity-50 cursor-pointer"
             >
               {saving ? 'Salvando...' : 'Salvar Imóvel'}
             </button>
@@ -1331,7 +1331,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase text-[#0B2545] mb-2">
+                  <p className="text-xs font-bold uppercase text-[#B95636] mb-2">
                     Pública ({comparePhoto.watermarked ? 'Com Marca D’Água' : 'Sem Marca'})
                   </p>
                   <img
@@ -1378,7 +1378,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
             setIsNew(true);
             setMessage(null);
           }}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#061830] cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#9A4428] cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Imóvel / Apartamento</span>
@@ -1386,13 +1386,13 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
       </div>
 
       {properties.filter((p) => p.status === 'publicado').length === 0 && (
-        <div className="rounded-2xl bg-[#FAF8F3] border border-[#E7DFCE] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#0F172A]">
+        <div className="rounded-2xl bg-[#FCF8F2] border border-[#E8DFD3] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#1E242B]">
           <div>
             <p className="font-bold">
               Modo Demonstração Ativo no Site Público
             </p>
             <p className="text-gray-600 mt-0.5">
-              Enquanto não houver imóvel publicado aqui, o site exibe os empreendimentos e apartamentos em destaque de Campina Grande/PB no Hero. Assim que você publicar o primeiro imóvel, eles saem automaticamente e o Hero passa a exibir as fotos dos seus imóveis cadastrados.
+              Enquanto não houver imóvel publicado aqui, o site exibe as frentes de consultoria na Costa Esmeralda (Itapema, Porto Belo e Bombinhas — SC) no Hero. Assim que você publicar o primeiro imóvel, eles saem automaticamente e o Hero passa a exibir as fotos dos seus imóveis cadastrados.
             </p>
           </div>
         </div>
@@ -1417,7 +1417,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                 className="bg-white rounded-2xl border border-gray-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-20 h-16 rounded-xl bg-[#F7F8FA] overflow-hidden shrink-0 border border-gray-100">
+                  <div className="w-20 h-16 rounded-xl bg-[#F8F6F2] overflow-hidden shrink-0 border border-gray-100">
                     {cover ? (
                       <img src={cover} alt="" className="w-full h-full object-cover" />
                     ) : null}
@@ -1438,8 +1438,8 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                         {prop.status}
                       </span>
                     </div>
-                    <h3 className="font-bold text-[#0F172A] truncate">{prop.title}</h3>
-                    <p className="text-xs font-bold text-[#0B2545] tabular-nums">
+                    <h3 className="font-bold text-[#1E242B] truncate">{prop.title}</h3>
+                    <p className="text-xs font-bold text-[#B95636] tabular-nums">
                       {formatCurrencyBRL(prop.price, prop.priceOnRequest)}
                     </p>
                   </div>
@@ -1453,7 +1453,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                       setIsNew(false);
                       setMessage(null);
                     }}
-                    className="px-3.5 py-2 rounded-full border border-gray-200 text-xs font-semibold hover:border-[#0B2545] cursor-pointer"
+                    className="px-3.5 py-2 rounded-full border border-gray-200 text-xs font-semibold hover:border-[#B95636] cursor-pointer"
                   >
                     Editar
                   </button>
@@ -1471,7 +1471,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                       setEditing(copy);
                       setIsNew(true);
                     }}
-                    className="p-2 rounded-full border border-gray-200 text-gray-600 hover:border-[#0B2545] cursor-pointer"
+                    className="p-2 rounded-full border border-gray-200 text-gray-600 hover:border-[#B95636] cursor-pointer"
                     title="Duplicar"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -1484,7 +1484,7 @@ export const AdminPropertiesTab: React.FC<AdminPropertiesTabProps> = ({
                         prop.status === 'publicado' ? 'oculto' : 'publicado'
                       )
                     }
-                    className="p-2 rounded-full border border-gray-200 text-gray-600 hover:border-[#0B2545] cursor-pointer"
+                    className="p-2 rounded-full border border-gray-200 text-gray-600 hover:border-[#B95636] cursor-pointer"
                     title={prop.status === 'publicado' ? 'Ocultar' : 'Publicar'}
                   >
                     {prop.status === 'publicado' ? (

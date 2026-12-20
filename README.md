@@ -1,14 +1,16 @@
-# Márcio Venâncio — Corretor de Imóveis (Campina Grande · PB)
+# Luciana Moreno — Estrategista de Ciclo Imobiliário (Costa Esmeralda · SC)
 
-Plataforma web construída para **Márcio Venâncio** (**CRECI-PB 21051-F**), parceiro da **Casa Paraibana Negócios Imobiliários** (`@casaparaibananeg.imobiliarios`), focada em apartamentos, lançamentos e financiamento em **Campina Grande (PB)**, com banco de dados **Firebase Firestore**, autenticação **Firebase Auth (Google)**, painel administrativo completo em `/admin`, upload direto de mídia para o **Vercel Blob** (até 500 MB) e marca d'água automática no navegador.
+Plataforma web construída para **Luciana Moreno** (**CRECI-SC 64580F**), **Estrategista de Ciclo Imobiliário** e consultora para investidores na **Costa Esmeralda** (**Itapema, Porto Belo e Bombinhas — SC**), com banco de dados **Firebase Firestore**, autenticação **Firebase Auth (Google)**, painel administrativo completo em `/admin`, upload direto de mídia para o **Vercel Blob** (até 500 MB) e marca d'água automática no navegador.
 
 ---
 
 ## 1. Contatos Oficiais Configurados
-- **Corretor**: Márcio Venâncio (João Márcio) · `CRECI-PB 21051-F`
-- **Instagram**: `@marciovenanciocorretor`
-- **WhatsApp / Telefone**: `(83) 99655-8962` (`https://wa.me/558396558962`)
-- **Atuação**: Campina Grande · PB
+- **Corretora**: Luciana Moreno · `CRECI-SC 64580F`
+- **Posicionamento**: Estrategista de Ciclo Imobiliário · *“Fundação é onde nasce a margem”*
+- **Instagram**: `@lucianamorenoimoveis`
+- **WhatsApp / Telefone (Atendimento 24h)**: `(47) 99286-6652` (`https://wa.me/5547992866652`)
+- **E-mail**: `luciananerismoreno@gmail.com`
+- **Atuação**: Costa Esmeralda · Itapema (Meia Praia), Porto Belo & Bombinhas — SC
 
 ---
 

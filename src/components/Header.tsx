@@ -6,9 +6,9 @@ import { recordAnalyticsEvent } from '../services/dataService';
 import { buildWhatsappHref } from '../utils/formatters';
 
 const NAV_ITEMS = [
-  { label: 'Imóveis', target: 'acervo' },
-  { label: 'Lançamentos', target: 'empreendimentos' },
-  { label: 'Serviços', target: 'assessoria' },
+  { label: 'Oportunidades', target: 'acervo' },
+  { label: 'Regiões', target: 'empreendimentos' },
+  { label: 'Consultoria', target: 'assessoria' },
   { label: 'Sobre', target: 'sobre' },
   { label: 'Contato', target: 'atendimento' },
 ];
@@ -57,7 +57,7 @@ export const Header: React.FC = () => {
 
   const whatsappHref = buildWhatsappHref(
     config.whatsappUrl,
-    `Olá ${config.brokerName}, gostaria de agendar atendimento para encontrar meu imóvel em ${config.cityRegion}.`
+    `Olá ${config.brokerName}, gostaria de conversar sobre investimentos imobiliários em ${config.cityRegion}.`
   );
 
   return (
@@ -77,27 +77,27 @@ export const Header: React.FC = () => {
               navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#0B2545] rounded-lg"
+            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#B95636] rounded-lg"
           >
             {config.logoUrl ? (
-              <span className="h-11 px-1.5 rounded-xl bg-[#041428] border border-[#C59B38]/40 flex items-center justify-center shrink-0 overflow-hidden">
+              <span className="w-11 h-11 rounded-xl bg-[#1E242B] border border-[#E5A93C]/45 flex items-center justify-center shrink-0 overflow-hidden">
                 <img
                   src={config.logoUrl}
                   alt={config.brandName}
                   referrerPolicy="no-referrer"
-                  className="h-9 w-auto object-contain"
+                  className="w-11 h-11 object-contain"
                 />
               </span>
             ) : (
-              <span className="w-10 h-10 rounded-xl border border-[#C59B38]/50 bg-[#041428] flex items-center justify-center text-xs font-extrabold tracking-tight text-[#C59B38]">
-                MV
+              <span className="w-10 h-10 rounded-xl border border-[#E5A93C]/50 bg-[#1E242B] flex items-center justify-center text-xs font-extrabold tracking-tight text-[#E5A93C]">
+                LM
               </span>
             )}
             <div className="leading-tight">
-              <span className="block font-heading text-sm sm:text-base font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap">
+              <span className="block font-heading text-sm sm:text-base font-extrabold tracking-tight text-[#1E242B] whitespace-nowrap">
                 {config.brandName}
               </span>
-              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C59B38]">
+              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B95636]">
                 {config.creci}
               </span>
             </div>
@@ -116,13 +116,13 @@ export const Header: React.FC = () => {
                   onClick={() => handleNavClick(item.target)}
                   className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-[#0B2545] font-semibold'
-                      : 'text-gray-600 hover:text-[#0F172A]'
+                      ? 'text-[#B95636] font-semibold'
+                      : 'text-gray-600 hover:text-[#1E242B]'
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#C59B38] transition-transform duration-300 origin-left ${
+                    className={`absolute left-0 right-0 bottom-0 h-[2px] bg-[#D99316] transition-transform duration-300 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -144,19 +144,19 @@ export const Header: React.FC = () => {
                     targetType: 'header_cta',
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition whitespace-nowrap shrink-0 min-h-[42px]"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#B95636] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#9A4428] transition whitespace-nowrap shrink-0 min-h-[42px]"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#C59B38]" aria-hidden="true" />
-                <span className="hidden sm:inline">Falar no WhatsApp</span>
+                <Calendar className="w-3.5 h-3.5 text-[#FDE68A]" aria-hidden="true" />
+                <span className="hidden sm:inline">Fale comigo</span>
                 <span className="sm:hidden">Contato</span>
               </a>
             ) : (
               <button
                 type="button"
                 onClick={() => handleNavClick('atendimento')}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#061830] transition whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#B95636] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#9A4428] transition whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#C59B38]" aria-hidden="true" />
+                <Calendar className="w-3.5 h-3.5 text-[#FDE68A]" aria-hidden="true" />
                 <span>Contato</span>
               </button>
             )}
@@ -182,7 +182,7 @@ export const Header: React.FC = () => {
                 key={item.target}
                 type="button"
                 onClick={() => handleNavClick(item.target)}
-                className="w-full text-left py-4 px-4 rounded-2xl text-base font-semibold text-[#0F172A] hover:bg-[#F7F8FA] border-b border-gray-100 cursor-pointer"
+                className="w-full text-left py-4 px-4 rounded-2xl text-base font-semibold text-[#1E242B] hover:bg-[#F8F6F2] border-b border-gray-100 cursor-pointer"
               >
                 {item.label}
               </button>

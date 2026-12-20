@@ -34,7 +34,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
       slug: '',
       name: '',
       developer: '',
-      city: 'Campina Grande',
+      city: 'Itapema',
       neighborhood: '',
       workStatus: 'lancamento',
       expectedDelivery: '',
@@ -251,7 +251,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
         </div>
 
         {/* Tipologias */}
-        <div className="rounded-2xl bg-[#F7F8FA] p-4 space-y-3">
+        <div className="rounded-2xl bg-[#F8F6F2] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">Tipologias</span>
             <button
@@ -329,8 +329,8 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
 
         {/* Fotos */}
         <div className="space-y-3">
-          <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F7F8FA] border border-gray-200 text-xs font-bold cursor-pointer">
-            <ImagePlus className="w-4 h-4 text-[#0B2545]" />
+          <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F8F6F2] border border-gray-200 text-xs font-bold cursor-pointer">
+            <ImagePlus className="w-4 h-4 text-[#B95636]" />
             <span>{uploading ? 'Enviando...' : 'Enviar fotos do empreendimento'}</span>
             <input
               type="file"
@@ -363,7 +363,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
           <button
             type="submit"
             disabled={saving}
-            className="px-7 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="px-7 py-3 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             {saving ? 'Salvando...' : 'Salvar Empreendimento'}
           </button>
@@ -378,7 +378,7 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
         <button
           type="button"
           onClick={startNew}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B95636] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Empreendimento</span>
@@ -400,8 +400,8 @@ export const AdminDevelopmentsTab: React.FC<Props> = ({
                 <p className="text-xs font-bold uppercase text-gray-400">
                   {dev.status} · {dev.city}
                 </p>
-                <h3 className="font-bold text-[#0F172A]">{dev.name}</h3>
-                <p className="text-xs font-bold text-[#0B2545]">
+                <h3 className="font-bold text-[#1E242B]">{dev.name}</h3>
+                <p className="text-xs font-bold text-[#B95636]">
                   {dev.startingPrice
                     ? `A partir de ${formatCurrencyBRL(dev.startingPrice)}`
                     : 'Sob consulta'}
