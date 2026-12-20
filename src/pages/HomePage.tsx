@@ -467,7 +467,7 @@ export const HomePage: React.FC = () => {
                 className="md:hidden absolute inset-0 w-full h-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-white/78 via-white/48 to-white/15" />
+            <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-white/84 via-white/44 to-white/10" />
           </>
         ) : (
           <HeroSlideshow

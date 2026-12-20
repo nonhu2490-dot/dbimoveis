@@ -544,7 +544,7 @@ export const PropertyDetailPage: React.FC = () => {
       </main>
 
       {/* Barra fixa mobile (<= 15% altura) */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 flex items-center gap-2.5">
+      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(30,36,43,0.06)]">
         {config.whatsappConfirmed && config.whatsappUrl && (
           <a
             href={whatsappHref}

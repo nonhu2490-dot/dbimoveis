@@ -146,7 +146,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="border-t border-gray-100 bg-[#F8F6F2]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-4 pb-20 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-4 pb-24 lg:pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
           <p>
             © {year} {config.brandName}. {config.phrase1}.
           </p>

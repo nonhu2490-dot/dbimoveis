@@ -199,25 +199,28 @@ export const SplashPreloader: React.FC<SplashPreloaderProps> = ({
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <img
           ref={bg1Ref}
-          src="/src/assets/images/lm_orla_hero.jpg"
+          src="/src/assets/images/porto_belo_bay_aerial_1797774140281.jpg"
           alt=""
           decoding="async"
+          referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover opacity-0"
           style={{ willChange: 'transform, opacity' }}
         />
         <img
           ref={bg2Ref}
-          src="/src/assets/images/lm_horizonte_mar.jpg"
+          src="/src/assets/images/porto_belo_pier_aerial_1797774138663.jpg"
           alt=""
           decoding="async"
+          referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover opacity-0"
           style={{ willChange: 'transform, opacity' }}
         />
         <img
           ref={bg3Ref}
-          src="/src/assets/images/hero_praia_framed.jpg"
+          src="/src/assets/images/meia_praia_itapema_aerial_1797774139387.jpg"
           alt=""
           decoding="async"
+          referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover opacity-0"
           style={{ willChange: 'transform, opacity' }}
         />

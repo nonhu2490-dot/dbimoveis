@@ -42,6 +42,8 @@ export const FloatingWidgets: React.FC = () => {
     );
   }, [config.brokerName, config.creci, config.phrase1]);
 
+  const isPropertyDetail = location.pathname.startsWith('/imovel/');
+
   if (location.pathname.startsWith('/admin')) {
     return null;
   }
@@ -94,7 +96,11 @@ export const FloatingWidgets: React.FC = () => {
   return (
     <>
       {chatOpen && (
-        <div className="fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-auto z-50 sm:w-96 rounded-3xl bg-white border border-gray-200 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] sm:max-h-[480px]">
+        <div
+          className={`fixed left-3 right-3 sm:left-4 sm:right-auto z-50 sm:w-96 rounded-3xl bg-white border border-gray-200 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] sm:max-h-[480px] ${
+            isPropertyDetail ? 'bottom-20 lg:bottom-4' : 'bottom-16 sm:bottom-4'
+          }`}
+        >
           <div className="px-5 py-4 bg-[#F8F6F2] border-b border-gray-200 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <img
@@ -200,7 +206,11 @@ export const FloatingWidgets: React.FC = () => {
       )}
 
       {!chatOpen && (
-        <div className="fixed bottom-4 left-4 z-40 hidden sm:block">
+        <div
+          className={`fixed bottom-4 left-4 z-40 hidden ${
+            isPropertyDetail ? 'lg:block' : 'sm:block'
+          }`}
+        >
           <button
             type="button"
             onClick={() => setChatOpen(true)}
@@ -225,7 +235,11 @@ export const FloatingWidgets: React.FC = () => {
         </div>
       )}
 
-      <div className="fixed bottom-4 right-4 z-40 hidden sm:flex flex-col gap-2.5">
+      <div
+        className={`fixed bottom-4 right-4 z-40 hidden ${
+          isPropertyDetail ? 'lg:flex' : 'sm:flex'
+        } flex-col gap-2.5`}
+      >
         {config.instagramUrl && (
           <a
             href={config.instagramUrl}
@@ -257,41 +271,43 @@ export const FloatingWidgets: React.FC = () => {
         )}
       </div>
 
-      <div className="fixed bottom-3 left-3 right-3 z-40 flex sm:hidden items-center justify-between gap-2 pointer-events-none">
-        <button
-          type="button"
-          onClick={() => setChatOpen((prev) => !prev)}
-          className="pointer-events-auto inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-lg text-left"
-        >
-          <img
-            src={ASSISTANT_AVATAR_URL}
-            alt={config.brokerName}
-            loading="lazy"
-            decoding="async"
-            className="w-8 h-8 rounded-full object-cover object-top border border-[#D99316]/60 shrink-0"
-          />
-          <span className="text-xs font-extrabold text-[#1E242B]">Atendimento</span>
-        </button>
-
-        {config.whatsappConfirmed && config.whatsappUrl && (
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              recordAnalyticsEvent({
-                type: 'whatsapp_click',
-                path: location.pathname,
-                targetType: 'mobile_floating_button',
-              })
-            }
-            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider shadow-lg"
+      {!isPropertyDetail && (
+        <div className="fixed bottom-3 left-3 right-3 z-40 flex sm:hidden items-center justify-between gap-2 pointer-events-none">
+          <button
+            type="button"
+            onClick={() => setChatOpen((prev) => !prev)}
+            className="pointer-events-auto inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-lg text-left"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp</span>
-          </a>
-        )}
-      </div>
+            <img
+              src={ASSISTANT_AVATAR_URL}
+              alt={config.brokerName}
+              loading="lazy"
+              decoding="async"
+              className="w-8 h-8 rounded-full object-cover object-top border border-[#D99316]/60 shrink-0"
+            />
+            <span className="text-xs font-extrabold text-[#1E242B]">Atendimento</span>
+          </button>
+
+          {config.whatsappConfirmed && config.whatsappUrl && (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                recordAnalyticsEvent({
+                  type: 'whatsapp_click',
+                  path: location.pathname,
+                  targetType: 'mobile_floating_button',
+                })
+              }
+              className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#16A34A] text-white text-xs font-bold uppercase tracking-wider shadow-lg"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp</span>
+            </a>
+          )}
+        </div>
+      )}
     </>
   );
 };
